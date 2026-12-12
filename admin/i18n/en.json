@@ -1,11 +1,9 @@
 {
     "TeamSpeak servers": "TeamSpeak servers",
-    "Add each server by its TSViewer ID (the number in the TSViewer link, e.g. ID=123456). The server must be registered at tsviewer.com. TSViewer updates at most once per minute.": "Add each server by its TSViewer ID (the number in the TSViewer link, e.g. ID=123456). The server must be registered at tsviewer.com. TSViewer updates at most once per minute.",
     "Active": "Active",
     "Name": "Name",
     "TSViewer ID": "TSViewer ID",
     "Persons": "Persons",
-    "A person is recognised on all servers by its unique identifier (UID). Several UIDs can be separated by commas. Without UID, the start of the nickname is compared instead.": "A person is recognised on all servers by its unique identifier (UID). Several UIDs can be separated by commas. Without UID, the start of the nickname is compared instead.",
     "Name (alias)": "Name (alias)",
     "UIDs": "UIDs",
     "Nickname starts with": "Nickname starts with",
@@ -16,5 +14,18 @@
     "Idle from (minutes)": "Idle from (minutes)",
     "Away from (minutes)": "Away from (minutes)",
     "Create an object for every online client": "Create an object for every online client",
-    "Off: only persons, lists and HTML": "Off: only persons, lists and HTML"
+    "Off: only persons, lists and HTML": "Off: only persons, lists and HTML",
+    "Add each server by its TSViewer ID. You find it in the address of the server page at tsviewer.com after \"ID=\", e.g. ...&ID=123456. Or use the search below. The server must be registered at TSViewer, which updates at most once per minute.": "Add each server by its TSViewer ID. You find it in the address of the server page at tsviewer.com after \"ID=\", e.g. ...&ID=123456. Or use the search below. The server must be registered at TSViewer, which updates at most once per minute.",
+    "Search server (name or IP)": "Search server (name or IP)",
+    "Search at TSViewer": "Search at TSViewer",
+    "Open TSViewer search": "Open TSViewer search",
+    "A person is recognised on all servers by its unique identifier (UID). Several UIDs can be separated by commas. Without UID, the start of the nickname is compared instead. Tip: writing a name into the \"alias\" state of an online client creates or extends the person automatically.": "A person is recognised on all servers by its unique identifier (UID). Several UIDs can be separated by commas. Without UID, the start of the nickname is compared instead. Tip: writing a name into the \"alias\" state of an online client creates or extends the person automatically.",
+    "Display (HTML lists)": "Display (HTML lists)",
+    "Filters only change the HTML lists. JSON lists and objects always contain everything. A client is always in exactly one channel.": "Filters only change the HTML lists. JSON lists and objects always contain everything. A client is always in exactly one channel.",
+    "Group server list by channel": "Group server list by channel",
+    "Hide away / long idle clients": "Hide away / long idle clients",
+    "Only channels containing": "Only channels containing",
+    "comma separated, e.g. Dota, Lobby; empty = all": "comma separated, e.g. Dota, Lobby; empty = all",
+    "Hide channels containing": "Hide channels containing",
+    "comma separated, e.g. AFK, Away": "comma separated, e.g. AFK, Away"
 }

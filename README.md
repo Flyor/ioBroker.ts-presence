@@ -32,15 +32,22 @@ platforms only.
 ## Configuration
 | Setting | Default | Meaning |
 |---|---|---|
-| Servers | – | One row per server: active, name, TSViewer ID |
+| Servers | – | One row per server: active, name, TSViewer ID. The ID is in the address of the server page at tsviewer.com after `ID=`; or use the search field above the table |
 | Persons | – | Name (alias), one or more UIDs (comma separated) and/or the start of the nickname |
 | Query interval | 60 s | 60 – 3600 seconds |
 | Idle from | 5 min | Clients idle longer are shown as idle (yellow) |
 | Away from | 30 min | Clients idle longer, or with away flag, are shown as away (grey) |
 | Object per client | on | Off: only persons, lists and HTML are written |
+| Group by channel | off | Server HTML list with one heading per occupied channel |
+| Hide away / long idle | off | Removes away clients from the HTML lists |
+| Only channels containing / Hide channels containing | – | Comma separated parts of the channel path, e.g. `Dota, Lobby` / `AFK` |
+
+Filters only change the HTML lists; JSON lists and objects always contain everything.
+A client is always in exactly one channel. If a person is connected twice, the most active connection is used (`sessions` in `persons.onlineList`).
 
 The settings page lists all clients that are online right now, with their UIDs, so they can be copied into the
-person table.
+person table. Writing a name into `servers.<sID>.clients.<uid>.alias` does the same automatically: the client is
+added to that person (or a new person is created) and the instance restarts. An empty value removes the assignment.
 
 ## States
 ```
@@ -51,9 +58,10 @@ ts-presence.0.
   servers.<sID>.connectUrl             ts3server:// link
   servers.<sID>.viewerUrl              TSViewer page of the server
   servers.<sID>.clientList             JSON of all online clients (with alias and status)
-  servers.<sID>.html                   coloured name list (HTML)
+  servers.<sID>.html                   coloured name list (HTML, filtered)
+  servers.<sID>.channels               occupied channels with client names (JSON)
   servers.<sID>.clients.<uid>.*        nick, alias, uid, channel, status, away, awayMessage,
-                                       inputMuted, outputMuted, idleMin, country
+                                       inputMuted, outputMuted, idleMin, country (alias is writable)
   persons.<name>.online / nick / server / channel / status / away / inputMuted / outputMuted /
                  idleMin / onlineSince / lastSeen
   persons.onlineCount / anyOnline / onlineList (JSON) / html
@@ -71,6 +79,12 @@ Status values: `active`, `idle`, `microphone off`, `speakers off`, `away`, `offl
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.2.0 (2026-12-12)
+* (Flyor) Server search in the settings
+* (Flyor) Alias writable on online clients (creates / extends the person)
+* (Flyor) HTML lists: group by channel, channel filter, hide away clients; new state `channels`
+* (Flyor) More log output (info: servers, persons online/offline; debug: every client per round)
+
 ### 0.1.0 (2026-12-12)
 * (Flyor) First version: TSViewer servers, persons with aliases, HTML and JSON lists
 

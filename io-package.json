@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "ts-presence",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "news": {
+            "0.2.0": {
+                "en": "Server search in the settings, alias writable on online clients, filter and group the HTML lists by channel, more log output",
+                "de": "Serversuche in den Einstellungen, Alias ​​beschreibbar auf Online-Clients, Filtern und Gruppieren der HTML-Listen nach Kanal, mehr Protokollausgabe",
+                "ru": "Поиск сервера в настройках, псевдоним, доступный для записи на онлайн-клиентах, фильтрация и группировка HTML-списков по каналам, дополнительный вывод журнала",
+                "pt": "Pesquisa de servidor nas configurações, alias gravável em clientes online, filtrar e agrupar as listas HTML por canal, mais saída de log",
+                "nl": "Server zoeken in de instellingen, alias schrijfbaar op online clients, filter en groepeer de HTML-lijsten op kanaal, meer loguitvoer",
+                "fr": "Recherche de serveur dans les paramètres, alias accessible en écriture sur les clients en ligne, filtre et groupe les listes HTML par canal, plus de sortie de journal",
+                "it": "Ricerca server nelle impostazioni, alias scrivibile sui client online, filtra e raggruppa le liste HTML per canale, più output di log",
+                "es": "Búsqueda de servidor en la configuración, alias grabables en clientes en línea, filtrar y agrupar las listas HTML por canal, más salida de registro",
+                "pl": "Wyszukiwanie serwerów w ustawieniach, możliwość zapisu aliasów na klientach online, filtrowanie i grupowanie list HTML według kanałów, więcej wyników dziennika",
+                "uk": "Пошук на сервері в налаштуваннях, псевдонім доступний для запису в онлайн-клієнтах, фільтрація та групування списків HTML за каналом, більше виведення журналу",
+                "zh-cn": "设置中的服务器搜索，在线客户端上可写别名，按频道过滤和分组 HTML 列表，更多日志输出"
+            },
             "0.1.0": {
                 "en": "First version: TSViewer servers, persons with aliases, HTML and JSON lists",
                 "de": "Erste Version: TSViewer-Server, Personen mit Aliasen, HTML- und JSON-Listen",
@@ -92,7 +105,12 @@
         "interval": 60,
         "idleWarnMin": 5,
         "idleAwayMin": 30,
-        "clientObjects": true
+        "clientObjects": true,
+        "searchQuery": "",
+        "groupByChannel": false,
+        "hideInactive": false,
+        "channelFilter": "",
+        "channelExclude": ""
     },
     "objects": [],
     "instanceObjects": [

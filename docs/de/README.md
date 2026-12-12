@@ -9,11 +9,26 @@ ist nicht nötig, der Server muss aber bei TSViewer eingetragen sein. TSViewer a
 Minute, deshalb fragt der Adapter frühestens alle 60 Sekunden ab.
 
 ## Einrichtung
-1. **Server:** je Zeile Aktiv, Name und TSViewer-ID (die Zahl hinter `ID=` im TSViewer-Link).
+1. **Server:** je Zeile Aktiv, Name und TSViewer-ID. Die ID steht in der Adresse der Server-Seite auf tsviewer.com hinter `ID=`. Alternativ das Suchfeld über der Tabelle nutzen (Name oder IP, dann „Bei TSViewer suchen“).
 2. **Personen:** Name (Alias), dazu eine oder mehrere UIDs (mit Komma getrennt) und/oder der Anfang des Nicknames.
    Unten auf der Einstellungsseite steht, wer gerade online ist, samt UID zum Kopieren.
+   Einfacher: Einen Namen in `servers.<sID>.clients.<uid>.alias` schreiben. Der Adapter legt die Person dann selbst an
+   bzw. ergänzt sie und startet neu. Leer schreiben entfernt die Zuordnung.
 3. **Optionen:** Abfrageintervall (60–3600 s), Idle ab (Standard 5 min), Abwesend ab (Standard 30 min),
    Objekt je Client (aus = nur Personen, Listen und HTML).
+
+## Anzeige-Filter
+- **Nach Kanal gruppieren:** Server-Liste mit einer Überschrift je besetztem Kanal.
+- **Abwesende / lange inaktive ausblenden.**
+- **Nur Kanäle mit** / **Kanäle ausblenden mit:** Teile des Kanalpfads, mit Komma getrennt, z. B. `Dota, Lobby` bzw. `AFK`.
+
+Filter wirken nur auf die HTML-Listen. JSON und Objekte enthalten immer alles. Ein Client ist immer in genau einem
+Kanal. Ist eine Person doppelt verbunden, zählt die aktivste Verbindung (`sessions` in `persons.onlineList`).
+`servers.<sID>.channels` listet alle besetzten Kanäle mit Namen (JSON).
+
+## Log
+- **info:** beobachtete Server und Personen beim Start, erster Datenabruf je Server, Person online/offline.
+- **debug:** je Runde jeder Client mit Kanal, Status und Idle-Zeit, Zusammenfassung der Runde.
 
 ## Farben / Status
 | Status | Farbe | Bedeutung |

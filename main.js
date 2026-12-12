@@ -1,8 +1,17 @@
 'use strict';
 
 const utils = require('@iobroker/adapter-core');
-const { fetchServer } = require('./lib/tsviewer');
-const { toIdPart, normalizePersons, matchPerson, clientStatus, renderChips, esc } = require('./lib/presence');
+const { fetchServer, searchServers } = require('./lib/tsviewer');
+const {
+    toIdPart,
+    normalizePersons,
+    matchPerson,
+    clientStatus,
+    renderList,
+    filterItems,
+    groupByChannel,
+    esc,
+} = require('./lib/presence');
 const pkg = require('./package.json');
 
 const MIN_INTERVAL = 60;
@@ -48,10 +57,21 @@ class TsPresence extends utils.Adapter {
         this.warnMin = 5;
         this.awayMin = 30;
         this.clientObjects = true;
+        this.display = {
+            warnMin: 5,
+            awayMin: 30,
+            hideInactive: false,
+            groupByChannel: false,
+            channelFilter: '',
+            channelExclude: '',
+        };
+        /** servers that delivered data at least once since start (for the info log) */
+        this.seenOnce = new Set();
         this.userAgent = `ioBroker.ts-presence/${pkg.version} (+https://github.com/Flyor/ioBroker.ts-presence)`;
 
         this.on('ready', this.onReady.bind(this));
         this.on('message', this.onMessage.bind(this));
+        this.on('stateChange', this.onStateChange.bind(this));
         this.on('unload', this.onUnload.bind(this));
     }
 
@@ -70,6 +90,16 @@ class TsPresence extends utils.Adapter {
             await this.createObjects();
             await this.removeStaleObjects();
             await this.restorePersonState();
+            this.log.info(
+                `Watching ${this.servers.length} server(s): ${
+                    this.servers.map(s => `${s.name} (ID ${s.id})`).join(', ') || '-'
+                }; ${this.persons.length} person(s): ${
+                    this.persons.map(p => p.name).join(', ') || '-'
+                }; interval ${this.interval}s`,
+            );
+            if (this.clientObjects) {
+                this.subscribeStates('servers.*.clients.*.alias');
+            }
             // small random start delay, then poll in a timeout chain
             this.schedule(1000 + Math.floor(Math.random() * 9000));
         } catch (e) {
@@ -92,6 +122,14 @@ class TsPresence extends utils.Adapter {
         this.warnMin = clamp(cfg.idleWarnMin, 1, 1440, 5);
         this.awayMin = clamp(cfg.idleAwayMin, 1, 1440, 30);
         this.clientObjects = cfg.clientObjects !== false;
+        this.display = {
+            warnMin: this.warnMin,
+            awayMin: this.awayMin,
+            hideInactive: cfg.hideInactive === true,
+            groupByChannel: cfg.groupByChannel === true,
+            channelFilter: String(cfg.channelFilter || ''),
+            channelExclude: String(cfg.channelExclude || ''),
+        };
         const seen = new Set();
         this.servers = [];
         const rows = Array.isArray(cfg.servers) ? cfg.servers : [];
@@ -144,6 +182,7 @@ class TsPresence extends utils.Adapter {
             await this.ensureState(`${b}.lastUpdate`, 'Time of TSViewer data', 'number', 'date', { def: 0 });
             await this.ensureState(`${b}.clientList`, 'Online clients (JSON)', 'string', 'json', { def: '[]' });
             await this.ensureState(`${b}.html`, 'Online clients (HTML)', 'string', 'html', { def: '' });
+            await this.ensureState(`${b}.channels`, 'Occupied channels (JSON)', 'string', 'json', { def: '[]' });
             if (this.clientObjects) {
                 await this.extendObjectAsync(`${b}.clients`, {
                     type: 'channel',
@@ -249,7 +288,7 @@ class TsPresence extends utils.Adapter {
      * One polling round over all servers.
      */
     async poll() {
-        let anyOk = false;
+        let okCount = 0;
         for (const s of this.servers) {
             if (this.unloading) {
                 return;
@@ -257,10 +296,17 @@ class TsPresence extends utils.Adapter {
             try {
                 const data = await fetchServer(s.id, this.userAgent, FETCH_TIMEOUT);
                 this.lastGood.set(s.key, data);
-                anyOk = true;
+                okCount++;
                 if (this.failing.delete(s.key)) {
                     this.log.info(`TSViewer data for ${s.name} available again`);
                 }
+                if (!this.seenOnce.has(s.key)) {
+                    this.seenOnce.add(s.key);
+                    this.log.info(
+                        `Server ${s.name} (ID ${s.id}): "${data.name}", ${data.clientsOnline}/${data.maxClients} online`,
+                    );
+                }
+                this.logServerDebug(s, data);
                 await this.writeServer(s, data);
             } catch (e) {
                 const msg = e instanceof Error ? e.message : String(e);
@@ -276,8 +322,34 @@ class TsPresence extends utils.Adapter {
         if (this.unloading) {
             return;
         }
-        await this.writePersons();
-        await this.setStateChangedAsync('info.connection', anyOk, true);
+        const personsOnline = await this.writePersons();
+        await this.setStateChangedAsync('info.connection', okCount > 0, true);
+        this.log.debug(
+            `Round done: ${okCount}/${this.servers.length} server(s) read, ${personsOnline}/${this.persons.length} person(s) online, next in ~${this.interval}s`,
+        );
+    }
+
+    /**
+     * Debug log of one server: every client with channel and status.
+     *
+     * @param {import('./lib/types').ServerDef} s - server
+     * @param {import('./lib/types').TsServer} d - data
+     */
+    logServerDebug(s, d) {
+        if (this.log.level !== 'debug' && this.log.level !== 'silly') {
+            return;
+        }
+        const lines = d.clients.map(c => {
+            const st = clientStatus(c, this.warnMin, this.awayMin).status;
+            const alias = this.aliasOf(c);
+            return `${c.nick}${alias ? ` [${alias}]` : ''} in "${c.channel}" (${st}, idle ${c.idleMin} min)`;
+        });
+        const at = d.queryTime ? new Date(d.queryTime).toISOString() : 'unknown';
+        this.log.debug(
+            `Server ${s.name} (ID ${s.id}): ${d.clients.length} client(s), TSViewer data from ${at}${
+                lines.length ? `: ${lines.join('; ')}` : ''
+            }`,
+        );
     }
 
     /**
@@ -321,7 +393,14 @@ class TsPresence extends utils.Adapter {
         }));
         await this.setStateChangedAsync(`${b}.clientList`, JSON.stringify(list), true);
         const chips = d.clients.map(c => ({ label: this.aliasOf(c) || c.nick, client: c }));
-        await this.setStateChangedAsync(`${b}.html`, renderChips(chips, this.warnMin, this.awayMin), true);
+        const visible = filterItems(chips, this.display);
+        await this.setStateChangedAsync(`${b}.html`, renderList(visible, this.display), true);
+        const channels = groupByChannel(chips).map(g => ({
+            channel: g.channel,
+            count: g.items.length,
+            clients: g.items.map(i => i.label),
+        }));
+        await this.setStateChangedAsync(`${b}.channels`, JSON.stringify(channels), true);
 
         if (!this.clientObjects) {
             return;
@@ -338,7 +417,15 @@ class TsPresence extends utils.Adapter {
             if (!known.has(key)) {
                 await this.extendObjectAsync(cb, { type: 'channel', common: { name: c.nick }, native: { uid: c.uid } });
                 await this.ensureState(`${cb}.nick`, 'Nickname', 'string', 'text');
-                await this.ensureState(`${cb}.alias`, 'Alias', 'string', 'text');
+                await this.ensureState(
+                    `${cb}.alias`,
+                    'Alias (write a name to create / assign a person)',
+                    'string',
+                    'text',
+                    {
+                        write: true,
+                    },
+                );
                 await this.ensureState(`${cb}.uid`, 'Unique identifier', 'string', 'text');
                 await this.ensureState(`${cb}.channel`, 'Channel', 'string', 'text');
                 await this.ensureState(`${cb}.status`, 'Status', 'string', 'text');
@@ -371,6 +458,8 @@ class TsPresence extends utils.Adapter {
 
     /**
      * Writes person states from the last good data of all servers.
+     *
+     * @returns {Promise<number>} number of persons online
      */
     async writePersons() {
         const hits = [];
@@ -404,6 +493,9 @@ class TsPresence extends utils.Adapter {
             if (h) {
                 if (!this.onlineSince.has(pk)) {
                     this.onlineSince.set(pk, nowMs);
+                    this.log.info(
+                        `${p.name} is online on ${h.server.name} in "${h.client.channel}" as ${h.client.nick}`,
+                    );
                 }
                 const st = clientStatus(h.client, this.warnMin, this.awayMin);
                 await this.setStateChangedAsync(`${b}.online`, true, true);
@@ -424,10 +516,13 @@ class TsPresence extends utils.Adapter {
                     channel: h.client.channel,
                     status: st.status,
                     idleMin: h.client.idleMin,
+                    sessions: mine.length,
                 });
                 chips.push({ label: p.name, client: h.client });
             } else {
-                this.onlineSince.delete(pk);
+                if (this.onlineSince.delete(pk)) {
+                    this.log.info(`${p.name} went offline`);
+                }
                 await this.setStateChangedAsync(`${b}.online`, false, true);
                 await this.setStateChangedAsync(`${b}.status`, 'offline', true);
                 await this.setStateChangedAsync(`${b}.channel`, '', true);
@@ -438,7 +533,13 @@ class TsPresence extends utils.Adapter {
         await this.setStateChangedAsync('persons.onlineCount', onlineList.length, true);
         await this.setStateChangedAsync('persons.anyOnline', onlineList.length > 0, true);
         await this.setStateChangedAsync('persons.onlineList', JSON.stringify(onlineList), true);
-        await this.setStateChangedAsync('persons.html', renderChips(chips, this.warnMin, this.awayMin), true);
+        const visible = filterItems(chips, { ...this.display, channelFilter: '', channelExclude: '' });
+        await this.setStateChangedAsync(
+            'persons.html',
+            renderList(visible, { ...this.display, groupByChannel: false }),
+            true,
+        );
+        return onlineList.length;
     }
 
     /**
@@ -452,7 +553,97 @@ class TsPresence extends utils.Adapter {
         }
         if (obj.command === 'listClients') {
             this.sendTo(obj.from, obj.command, { text: this.clientsHtml() }, obj.callback);
+        } else if (obj.command === 'searchServers') {
+            const msg = obj.message || {};
+            const query = String(msg.query || '').trim();
+            if (query.length < 3) {
+                this.sendTo(obj.from, obj.command, { error: 'Please enter at least 3 characters' }, obj.callback);
+                return;
+            }
+            this.log.debug(`Searching TSViewer for "${query}"`);
+            searchServers(query, this.userAgent, FETCH_TIMEOUT)
+                .then(hits => {
+                    this.log.debug(`TSViewer search "${query}": ${hits.length} hit(s)`);
+                    const text = hits.length
+                        ? hits
+                              .slice(0, 25)
+                              .map(
+                                  h =>
+                                      `ID ${h.id}: ${h.name} - ${h.online ? `online ${h.clients}` : 'offline'}${
+                                          h.address ? ` - ${h.address}` : ''
+                                      }`,
+                              )
+                              .join('\n')
+                        : 'No server found';
+                    this.sendTo(obj.from, obj.command, { result: text }, obj.callback);
+                })
+                .catch(e => {
+                    const err = e instanceof Error ? e.message : String(e);
+                    this.log.warn(`TSViewer search failed: ${err}`);
+                    this.sendTo(obj.from, obj.command, { error: `Search failed: ${err}` }, obj.callback);
+                });
         }
+    }
+
+    /**
+     * Writing a client's alias assigns the client (by UID) to a person and stores it in the settings.
+     * An empty value removes the UID from all persons. The instance restarts afterwards.
+     *
+     * @param {string} id - state id
+     * @param {ioBroker.State | null | undefined} state - state
+     */
+    onStateChange(id, state) {
+        if (!state || state.ack || !id.endsWith('.alias')) {
+            return;
+        }
+        this.assignAlias(id, String(state.val ?? '').trim()).catch(e =>
+            this.log.error(`Cannot store alias: ${e instanceof Error ? e.message : e}`),
+        );
+    }
+
+    /**
+     * @param {string} id - full id of the alias state
+     * @param {string} name - person name or '' to remove
+     */
+    async assignAlias(id, name) {
+        const base = id.slice(0, -'.alias'.length);
+        const uidState = await this.getForeignStateAsync(`${base}.uid`);
+        const uid = uidState && typeof uidState.val === 'string' ? uidState.val : '';
+        if (!uid) {
+            this.log.warn(`Cannot assign alias for ${base}: client has no UID`);
+            return;
+        }
+        const objId = `system.adapter.${this.namespace}`;
+        const inst = await this.getForeignObjectAsync(objId);
+        if (!inst) {
+            return;
+        }
+        const rows = Array.isArray(inst.native.persons) ? inst.native.persons : [];
+        const persons = rows
+            .filter(r => r && typeof r === 'object')
+            .map(r => ({
+                name: String(r.name || ''),
+                uids: String(r.uids || ''),
+                nickPrefix: String(r.nickPrefix || ''),
+            }));
+        for (const p of persons) {
+            p.uids = p.uids
+                .split(/[\s,;]+/)
+                .filter(u => u && u !== uid)
+                .join(', ');
+        }
+        if (name) {
+            const target = persons.find(p => p.name.toLowerCase() === name.toLowerCase());
+            if (target) {
+                target.uids = target.uids ? `${target.uids}, ${uid}` : uid;
+            } else {
+                persons.push({ name, uids: uid, nickPrefix: '' });
+            }
+            this.log.info(`Client ${uid} assigned to person "${name}", restarting with new settings`);
+        } else {
+            this.log.info(`Client ${uid} removed from all persons, restarting with new settings`);
+        }
+        await this.extendForeignObjectAsync(objId, { native: { persons } });
     }
 
     /**
