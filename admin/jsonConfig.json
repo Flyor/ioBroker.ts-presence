@@ -34,12 +34,26 @@
             "label": "Search at TSViewer",
             "variant": "contained",
             "showProcess": true,
-            "jsonData": "{\"query\": ${JSON.stringify(data.searchQuery)}}",
+            "jsonData": "{\"query\": ${JSON.stringify(data.searchQuery)}, \"servers\": ${JSON.stringify(data.servers)}}",
             "xs": 12,
             "sm": 6,
             "md": 4,
             "lg": 3,
-            "xl": 3
+            "xl": 3,
+            "useNative": true
+        },
+        "searchResults": {
+            "type": "text",
+            "label": "Search results",
+            "readOnly": true,
+            "minRows": 3,
+            "maxRows": 15,
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 12,
+            "lg": 12,
+            "xl": 12
         },
         "_searchLink": {
             "type": "staticLink",

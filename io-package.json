@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "ts-presence",
-        "version": "0.2.0",
+        "version": "0.2.1",
         "news": {
+            "0.2.1": {
+                "en": "Server search: exact names and IP addresses work, results stay visible in the settings, a unique hit is added to the server table",
+                "de": "Serversuche: genaue Namen und IP-Adressen funktionieren, Ergebnisse bleiben in den Einstellungen sichtbar, ein eindeutiger Treffer wird zur Servertabelle hinzugefügt",
+                "ru": "Поиск по серверам: работают точные имена и IP-адреса, результаты остаются видимыми в настройках, в таблицу серверов добавляется уникальное попадание",
+                "pt": "Pesquisa de servidor: nomes exatos e endereços IP funcionam, os resultados permanecem visíveis nas configurações, um hit exclusivo é adicionado à tabela do servidor",
+                "nl": "Server zoeken: exacte namen en IP-adressen werken, resultaten blijven zichtbaar in de instellingen, een unieke hit wordt toegevoegd aan de servertabel",
+                "fr": "Recherche de serveur : les noms et adresses IP exacts fonctionnent, les résultats restent visibles dans les paramètres, un hit unique est ajouté à la table du serveur",
+                "it": "Ricerca del server: i nomi esatti e gli indirizzi IP funzionano, i risultati rimangono visibili nelle impostazioni, un risultato univoco viene aggiunto alla tabella dei server",
+                "es": "Búsqueda de servidores: los nombres exactos y las direcciones IP funcionan, los resultados permanecen visibles en la configuración, se agrega un resultado único a la tabla de servidores",
+                "pl": "Wyszukiwanie serwerów: działają dokładne nazwy i adresy IP, wyniki pozostają widoczne w ustawieniach, do tabeli serwerów dodawane jest unikalne trafienie",
+                "uk": "Пошук по серверу: працюють точні імена та IP-адреси, результати залишаються видимими в налаштуваннях, унікальне звернення додається в таблицю сервера",
+                "zh-cn": "服务器搜索：准确的名称和 IP 地址有效，结果在设置中保持可见，唯一的命中添加到服务器表中"
+            },
             "0.2.0": {
                 "en": "Server search in the settings, alias writable on online clients, filter and group the HTML lists by channel, more log output",
                 "de": "Serversuche in den Einstellungen, Alias ​​beschreibbar auf Online-Clients, Filtern und Gruppieren der HTML-Listen nach Kanal, mehr Protokollausgabe",
@@ -110,7 +123,8 @@
         "groupByChannel": false,
         "hideInactive": false,
         "channelFilter": "",
-        "channelExclude": ""
+        "channelExclude": "",
+        "searchResults": ""
     },
     "objects": [],
     "instanceObjects": [

@@ -27,5 +27,6 @@
     "Only channels containing": "Only channels containing",
     "comma separated, e.g. Dota, Lobby; empty = all": "comma separated, e.g. Dota, Lobby; empty = all",
     "Hide channels containing": "Hide channels containing",
-    "comma separated, e.g. AFK, Away": "comma separated, e.g. AFK, Away"
+    "comma separated, e.g. AFK, Away": "comma separated, e.g. AFK, Away",
+    "Search results": "Search results"
 }

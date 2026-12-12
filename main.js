@@ -556,31 +556,51 @@ class TsPresence extends utils.Adapter {
         } else if (obj.command === 'searchServers') {
             const msg = obj.message || {};
             const query = String(msg.query || '').trim();
+            // results go into a read-only field of the form (useNative), so they stay visible
+            const reply = native => this.sendTo(obj.from, obj.command, { native }, obj.callback);
             if (query.length < 3) {
-                this.sendTo(obj.from, obj.command, { error: 'Please enter at least 3 characters' }, obj.callback);
+                reply({ searchResults: 'Please enter at least 3 characters.' });
                 return;
             }
             this.log.debug(`Searching TSViewer for "${query}"`);
             searchServers(query, this.userAgent, FETCH_TIMEOUT)
                 .then(hits => {
                     this.log.debug(`TSViewer search "${query}": ${hits.length} hit(s)`);
-                    const text = hits.length
-                        ? hits
-                              .slice(0, 25)
-                              .map(
-                                  h =>
-                                      `ID ${h.id}: ${h.name} - ${h.online ? `online ${h.clients}` : 'offline'}${
-                                          h.address ? ` - ${h.address}` : ''
-                                      }`,
-                              )
-                              .join('\n')
-                        : 'No server found';
-                    this.sendTo(obj.from, obj.command, { result: text }, obj.callback);
+                    if (!hits.length) {
+                        reply({ searchResults: `No server found for "${query}".` });
+                        return;
+                    }
+                    const lines = hits
+                        .slice(0, 30)
+                        .map(
+                            h =>
+                                `ID ${h.id}  |  ${h.name}  |  ${h.online ? `online ${h.clients}` : 'offline'}${
+                                    h.address ? `  |  ${h.address}` : ''
+                                }`,
+                        );
+                    if (hits.length > 30) {
+                        lines.push(`... ${hits.length - 30} more, please refine the search`);
+                    }
+                    const native = {};
+                    const rows = Array.isArray(msg.servers) ? msg.servers : [];
+                    if (hits.length === 1) {
+                        const h = hits[0];
+                        if (rows.some(r => r && Number(r.tsviewerId) === h.id)) {
+                            lines.push('', 'This server is already in the table.');
+                        } else {
+                            native.servers = [...rows, { enabled: true, name: h.name, tsviewerId: h.id }];
+                            lines.push('', 'Added to the server table below. Click "Save" to use it.');
+                        }
+                    } else {
+                        lines.push('', 'Copy the ID of your server into the table below, or search for the full name.');
+                    }
+                    native.searchResults = lines.join('\n');
+                    reply(native);
                 })
                 .catch(e => {
                     const err = e instanceof Error ? e.message : String(e);
                     this.log.warn(`TSViewer search failed: ${err}`);
-                    this.sendTo(obj.from, obj.command, { error: `Search failed: ${err}` }, obj.callback);
+                    reply({ searchResults: `Search failed: ${err}` });
                 });
         }
     }

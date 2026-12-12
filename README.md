@@ -79,6 +79,10 @@ Status values: `active`, `idle`, `microphone off`, `speakers off`, `away`, `offl
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.2.1 (2026-12-12)
+* (Flyor) Server search: exact names and IP addresses work (TSViewer redirects them to the server page)
+* (Flyor) Search results stay visible in a field; a unique hit is added to the server table
+
 ### 0.2.0 (2026-12-12)
 * (Flyor) Server search in the settings
 * (Flyor) Alias writable on online clients (creates / extends the person)
