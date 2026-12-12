@@ -1,0 +1,20 @@
+{
+    "TeamSpeak servers": "TeamSpeak servers",
+    "Add each server by its TSViewer ID (the number in the TSViewer link, e.g. ID=123456). The server must be registered at tsviewer.com. TSViewer updates at most once per minute.": "Add each server by its TSViewer ID (the number in the TSViewer link, e.g. ID=123456). The server must be registered at tsviewer.com. TSViewer updates at most once per minute.",
+    "Active": "Active",
+    "Name": "Name",
+    "TSViewer ID": "TSViewer ID",
+    "Persons": "Persons",
+    "A person is recognised on all servers by its unique identifier (UID). Several UIDs can be separated by commas. Without UID, the start of the nickname is compared instead.": "A person is recognised on all servers by its unique identifier (UID). Several UIDs can be separated by commas. Without UID, the start of the nickname is compared instead.",
+    "Name (alias)": "Name (alias)",
+    "UIDs": "UIDs",
+    "Nickname starts with": "Nickname starts with",
+    "Who is online right now (to copy UIDs). Data appears after the first query.": "Who is online right now (to copy UIDs). Data appears after the first query.",
+    "Options": "Options",
+    "Query interval (seconds)": "Query interval (seconds)",
+    "60 to 3600": "60 to 3600",
+    "Idle from (minutes)": "Idle from (minutes)",
+    "Away from (minutes)": "Away from (minutes)",
+    "Create an object for every online client": "Create an object for every online client",
+    "Off: only persons, lists and HTML": "Off: only persons, lists and HTML"
+}

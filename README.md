@@ -1,0 +1,98 @@
+![Logo](admin/ts-presence.png)
+# ioBroker.ts-presence
+
+**Tests:** ![Test and Release](https://github.com/Flyor/ioBroker.ts-presence/workflows/Test%20and%20Release/badge.svg)
+
+## ts-presence adapter for ioBroker
+
+Shows who is online on one or more TeamSpeak servers, in which channel, and whether they are idle, away or muted.
+Known people get a name (alias) and their own states, independent of the server they are on.
+
+The data comes from the public viewer of [TSViewer.com](https://www.tsviewer.com). No ServerQuery login is needed,
+but the server must be registered at TSViewer. TSViewer refreshes a server at most once per minute, so the adapter
+polls every 60 seconds or slower.
+
+German documentation: [docs/de/README.md](docs/de/README.md)
+
+### Disclaimer
+This adapter is an independent open-source project. It is not affiliated with, endorsed or supported by
+TeamSpeak Systems GmbH or TSViewer.com. TeamSpeak is a trademark of TeamSpeak Systems GmbH and is only used to name
+the supported software. The adapter reads the viewer script that TSViewer offers for embedding into web pages; this is
+not an official API and may change at any time.
+
+### Similar adapters
+There is no other TeamSpeak adapter in the ioBroker repositories. Adapters like `discord` cover other voice
+platforms only.
+
+## Requirements
+- The TeamSpeak server is registered at [TSViewer.com](https://www.tsviewer.com) and you know its TSViewer ID
+  (the number after `ID=` in the TSViewer link).
+- Internet access from the ioBroker host to `www.tsviewer.com`.
+
+## Configuration
+| Setting | Default | Meaning |
+|---|---|---|
+| Servers | – | One row per server: active, name, TSViewer ID |
+| Persons | – | Name (alias), one or more UIDs (comma separated) and/or the start of the nickname |
+| Query interval | 60 s | 60 – 3600 seconds |
+| Idle from | 5 min | Clients idle longer are shown as idle (yellow) |
+| Away from | 30 min | Clients idle longer, or with away flag, are shown as away (grey) |
+| Object per client | on | Off: only persons, lists and HTML are written |
+
+The settings page lists all clients that are online right now, with their UIDs, so they can be copied into the
+person table.
+
+## States
+```
+ts-presence.0.
+  info.connection                      TSViewer reachable (at least one server)
+  servers.<sID>.reachable              data for this server received
+  servers.<sID>.serverName / clientsOnline / maxClients / lastUpdate
+  servers.<sID>.connectUrl             ts3server:// link
+  servers.<sID>.viewerUrl              TSViewer page of the server
+  servers.<sID>.clientList             JSON of all online clients (with alias and status)
+  servers.<sID>.html                   coloured name list (HTML)
+  servers.<sID>.clients.<uid>.*        nick, alias, uid, channel, status, away, awayMessage,
+                                       inputMuted, outputMuted, idleMin, country
+  persons.<name>.online / nick / server / channel / status / away / inputMuted / outputMuted /
+                 idleMin / onlineSince / lastSeen
+  persons.onlineCount / anyOnline / onlineList (JSON) / html
+```
+Status values: `active`, `idle`, `microphone off`, `speakers off`, `away`, `offline` (persons only).
+
+## Visualisation
+- **TSViewer's own viewer:** TSViewer offers integration code for web pages. Put it into an HTML widget, or show
+  `servers.<sID>.viewerUrl` in an iframe widget.
+- **Coloured name list:** bind `persons.html` or `servers.<sID>.html` to an HTML widget (vis, vis-2, jarvis).
+- **Own layouts:** use `persons.onlineList` / `servers.<sID>.clientList` (JSON) with table or list widgets.
+
+## Changelog
+<!--
+    Placeholder for the next version (at the beginning of the line):
+    ### **WORK IN PROGRESS**
+-->
+### 0.1.0 (2026-12-12)
+* (Flyor) First version: TSViewer servers, persons with aliases, HTML and JSON lists
+
+## License
+MIT License
+
+Copyright (c) 2026 Flyor <AskMe@Stonehiller.de>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

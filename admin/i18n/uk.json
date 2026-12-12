@@ -1,0 +1,20 @@
+{
+    "60 to 3600": "60 до 3600",
+    "A person is recognised on all servers by its unique identifier (UID). Several UIDs can be separated by commas. Without UID, the start of the nickname is compared instead.": "Особа розпізнається на всіх серверах за її унікальним ідентифікатором (UID). Кілька UID можна розділяти комами. Без UID порівнюється початок псевдоніму.",
+    "Active": "Активний",
+    "Add each server by its TSViewer ID (the number in the TSViewer link, e.g. ID=123456). The server must be registered at tsviewer.com. TSViewer updates at most once per minute.": "Додайте кожен сервер за його ідентифікатором TSViewer (номер у посиланні TSViewer, наприклад, ID=123456). Сервер повинен бути зареєстрований на tsviewer.com. TSViewer оновлюється щонайбільше раз на хвилину.",
+    "Away from (minutes)": "Подалі від (хвилин)",
+    "Create an object for every online client": "Створіть об’єкт для кожного онлайн-клієнта",
+    "Idle from (minutes)": "Неактивний з (хвилин)",
+    "Name": "Ім'я",
+    "Name (alias)": "Ім'я (псевдонім)",
+    "Nickname starts with": "Нік починається з",
+    "Off: only persons, lists and HTML": "Вимкнено: лише особи, списки та HTML",
+    "Options": "Опції",
+    "Persons": "Особи",
+    "Query interval (seconds)": "Інтервал запиту (секунди)",
+    "TSViewer ID": "Ідентифікатор TSViewer",
+    "TeamSpeak servers": "Сервери TeamSpeak",
+    "UIDs": "UID",
+    "Who is online right now (to copy UIDs). Data appears after the first query.": "Хто зараз онлайн (для копіювання UID). Дані з'являються після першого запиту."
+}

@@ -1,0 +1,20 @@
+{
+    "60 to 3600": "60 a 3600",
+    "A person is recognised on all servers by its unique identifier (UID). Several UIDs can be separated by commas. Without UID, the start of the nickname is compared instead.": "Uma pessoa é reconhecida em todos os servidores pelo seu identificador único (UID). Vários UIDs podem ser separados por vírgulas. Sem o UID, o início do apelido é comparado.",
+    "Active": "Ativo",
+    "Add each server by its TSViewer ID (the number in the TSViewer link, e.g. ID=123456). The server must be registered at tsviewer.com. TSViewer updates at most once per minute.": "Adicione cada servidor pelo seu ID do TSViewer (o número no link do TSViewer, por exemplo, ID=123456). O servidor deve estar registrado em tsviewer.com. O TSViewer é atualizado no máximo uma vez por minuto.",
+    "Away from (minutes)": "Longe de (minutos)",
+    "Create an object for every online client": "Crie um objeto para cada cliente online",
+    "Idle from (minutes)": "Inativo desde (minutos)",
+    "Name": "Nome",
+    "Name (alias)": "Nome (alias)",
+    "Nickname starts with": "O apelido começa com",
+    "Off: only persons, lists and HTML": "Desativado: apenas pessoas, listas e HTML",
+    "Options": "Opções",
+    "Persons": "Pessoas",
+    "Query interval (seconds)": "Intervalo de consulta (segundos)",
+    "TSViewer ID": "ID do TSViewer",
+    "TeamSpeak servers": "Servidores TeamSpeak",
+    "UIDs": "UIDs",
+    "Who is online right now (to copy UIDs). Data appears after the first query.": "Quem está online agora (para copiar UIDs). Os dados aparecem após a primeira consulta."
+}

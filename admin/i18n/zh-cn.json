@@ -1,0 +1,20 @@
+{
+    "60 to 3600": "60至3600",
+    "A person is recognised on all servers by its unique identifier (UID). Several UIDs can be separated by commas. Without UID, the start of the nickname is compared instead.": "一个人在所有服务器上都可以通过其唯一标识符 (UID) 进行识别。多个 UID 可以用逗号分隔。如果没有 UID，则会比较昵称的开头。",
+    "Active": "积极的",
+    "Add each server by its TSViewer ID (the number in the TSViewer link, e.g. ID=123456). The server must be registered at tsviewer.com. TSViewer updates at most once per minute.": "通过 TSViewer ID 添加每个服务器（TSViewer 链接中的编号，例如 ID=123456）。服务器必须在 tsviewer.com 注册。 TSViewer 每分钟最多更新一次。",
+    "Away from (minutes)": "距离（分钟）",
+    "Create an object for every online client": "为每个在线客户端创建一个对象",
+    "Idle from (minutes)": "空闲时间（分钟）",
+    "Name": "姓名",
+    "Name (alias)": "姓名（别名）",
+    "Nickname starts with": "昵称开头为",
+    "Off: only persons, lists and HTML": "关闭：仅人物、列表和 HTML",
+    "Options": "选项",
+    "Persons": "人员",
+    "Query interval (seconds)": "查询间隔（秒）",
+    "TSViewer ID": "TS查看器ID",
+    "TeamSpeak servers": "TeamSpeak 服务器",
+    "UIDs": "UID",
+    "Who is online right now (to copy UIDs). Data appears after the first query.": "现在谁在线（复制 UID）。数据出现在第一个查询之后。"
+}

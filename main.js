@@ -1,0 +1,504 @@
+'use strict';
+
+const utils = require('@iobroker/adapter-core');
+const { fetchServer } = require('./lib/tsviewer');
+const { toIdPart, normalizePersons, matchPerson, clientStatus, renderChips, esc } = require('./lib/presence');
+const pkg = require('./package.json');
+
+const MIN_INTERVAL = 60;
+const MAX_INTERVAL = 3600;
+const FETCH_TIMEOUT = 20000;
+
+/**
+ * Clamps a number into a range.
+ *
+ * @param {unknown} v - value
+ * @param {number} min - minimum
+ * @param {number} max - maximum
+ * @param {number} def - default when not a number
+ * @returns {number} clamped value
+ */
+function clamp(v, min, max, def) {
+    const n = Number(v);
+    if (!Number.isFinite(n)) {
+        return def;
+    }
+    return Math.min(max, Math.max(min, Math.round(n)));
+}
+
+class TsPresence extends utils.Adapter {
+    /**
+     * @param {Partial<utils.AdapterOptions>} [options] - Adapter options
+     */
+    constructor(options) {
+        super({ ...options, name: 'ts-presence' });
+        this.servers = [];
+        this.persons = [];
+        /** last good data per server key */
+        this.lastGood = new Map();
+        /** client object keys per server key */
+        this.clientKeys = new Map();
+        /** servers currently failing (log once) */
+        this.failing = new Set();
+        /** person key -> online since (ms) */
+        this.onlineSince = new Map();
+        this.timer = undefined;
+        this.unloading = false;
+        this.interval = MIN_INTERVAL;
+        this.warnMin = 5;
+        this.awayMin = 30;
+        this.clientObjects = true;
+        this.userAgent = `ioBroker.ts-presence/${pkg.version} (+https://github.com/Flyor/ioBroker.ts-presence)`;
+
+        this.on('ready', this.onReady.bind(this));
+        this.on('message', this.onMessage.bind(this));
+        this.on('unload', this.onUnload.bind(this));
+    }
+
+    /**
+     * Startup.
+     */
+    async onReady() {
+        try {
+            await this.setStateChangedAsync('info.connection', false, true);
+            this.readConfig();
+            if (!this.servers.length) {
+                this.log.warn(
+                    'No TSViewer server configured. Please add at least one server in the instance settings.',
+                );
+            }
+            await this.createObjects();
+            await this.removeStaleObjects();
+            await this.restorePersonState();
+            // small random start delay, then poll in a timeout chain
+            this.schedule(1000 + Math.floor(Math.random() * 9000));
+        } catch (e) {
+            this.log.error(`Startup failed: ${e instanceof Error ? e.stack : e}`);
+        }
+    }
+
+    /**
+     * Reads and validates the instance configuration.
+     */
+    readConfig() {
+        const cfg = this.config;
+        const requested = Number(cfg.interval);
+        this.interval = clamp(cfg.interval, MIN_INTERVAL, MAX_INTERVAL, MIN_INTERVAL);
+        if (Number.isFinite(requested) && requested !== this.interval) {
+            this.log.warn(
+                `Interval ${requested}s is outside ${MIN_INTERVAL}-${MAX_INTERVAL}s, using ${this.interval}s`,
+            );
+        }
+        this.warnMin = clamp(cfg.idleWarnMin, 1, 1440, 5);
+        this.awayMin = clamp(cfg.idleAwayMin, 1, 1440, 30);
+        this.clientObjects = cfg.clientObjects !== false;
+        const seen = new Set();
+        this.servers = [];
+        const rows = Array.isArray(cfg.servers) ? cfg.servers : [];
+        for (const r of rows) {
+            const id = Number(r && r.tsviewerId);
+            if (!r || r.enabled === false || !Number.isInteger(id) || id <= 0) {
+                continue;
+            }
+            const key = `s${id}`;
+            if (seen.has(key)) {
+                continue;
+            }
+            seen.add(key);
+            this.servers.push({ key, id, name: String(r.name || '').trim() || `TSViewer ${id}` });
+        }
+        this.persons = normalizePersons(cfg.persons);
+    }
+
+    /**
+     * @param {string} id - relative state id
+     * @param {string} name - name
+     * @param {ioBroker.CommonType} type - type
+     * @param {string} role - role
+     * @param {Partial<ioBroker.StateCommon>} [extra] - more common fields
+     */
+    async ensureState(id, name, type, role, extra = {}) {
+        await this.extendObjectAsync(id, {
+            type: 'state',
+            common: { name, type, role, read: true, write: false, ...extra },
+            native: {},
+        });
+    }
+
+    /**
+     * Creates the static object tree for configured servers and persons.
+     */
+    async createObjects() {
+        await this.extendObjectAsync('servers', { type: 'folder', common: { name: 'Servers' }, native: {} });
+        for (const s of this.servers) {
+            const b = `servers.${s.key}`;
+            await this.extendObjectAsync(b, { type: 'device', common: { name: s.name }, native: { tsviewerId: s.id } });
+            await this.ensureState(`${b}.reachable`, 'Data received from TSViewer', 'boolean', 'indicator.reachable', {
+                def: false,
+            });
+            await this.ensureState(`${b}.serverName`, 'Server name', 'string', 'text', { def: '' });
+            await this.ensureState(`${b}.clientsOnline`, 'Clients online', 'number', 'value', { def: 0 });
+            await this.ensureState(`${b}.maxClients`, 'Slots', 'number', 'value', { def: 0 });
+            await this.ensureState(`${b}.connectUrl`, 'Connect link', 'string', 'url', { def: '' });
+            await this.ensureState(`${b}.viewerUrl`, 'TSViewer page', 'string', 'url', { def: '' });
+            await this.ensureState(`${b}.lastUpdate`, 'Time of TSViewer data', 'number', 'date', { def: 0 });
+            await this.ensureState(`${b}.clientList`, 'Online clients (JSON)', 'string', 'json', { def: '[]' });
+            await this.ensureState(`${b}.html`, 'Online clients (HTML)', 'string', 'html', { def: '' });
+            if (this.clientObjects) {
+                await this.extendObjectAsync(`${b}.clients`, {
+                    type: 'channel',
+                    common: { name: 'Online clients' },
+                    native: {},
+                });
+            }
+            this.clientKeys.set(s.key, new Set());
+        }
+
+        await this.extendObjectAsync('persons', { type: 'folder', common: { name: 'Persons' }, native: {} });
+        await this.ensureState('persons.onlineCount', 'Persons online', 'number', 'value', { def: 0 });
+        await this.ensureState('persons.anyOnline', 'Any person online', 'boolean', 'indicator', { def: false });
+        await this.ensureState('persons.onlineList', 'Persons online (JSON)', 'string', 'json', { def: '[]' });
+        await this.ensureState('persons.html', 'Persons online (HTML)', 'string', 'html', { def: '' });
+        for (const p of this.persons) {
+            const b = `persons.${toIdPart(p.name)}`;
+            await this.extendObjectAsync(b, { type: 'channel', common: { name: p.name }, native: {} });
+            await this.ensureState(`${b}.online`, 'Online', 'boolean', 'indicator', { def: false });
+            await this.ensureState(`${b}.nick`, 'Nickname', 'string', 'text', { def: '' });
+            await this.ensureState(`${b}.server`, 'Server', 'string', 'text', { def: '' });
+            await this.ensureState(`${b}.channel`, 'Channel', 'string', 'text', { def: '' });
+            await this.ensureState(`${b}.status`, 'Status', 'string', 'text', { def: '' });
+            await this.ensureState(`${b}.away`, 'Away', 'boolean', 'indicator', { def: false });
+            await this.ensureState(`${b}.inputMuted`, 'Microphone muted', 'boolean', 'indicator', { def: false });
+            await this.ensureState(`${b}.outputMuted`, 'Speakers muted', 'boolean', 'indicator', { def: false });
+            await this.ensureState(`${b}.idleMin`, 'Idle time', 'number', 'value', { def: 0, unit: 'min' });
+            await this.ensureState(`${b}.onlineSince`, 'Online since', 'number', 'date', { def: 0 });
+            await this.ensureState(`${b}.lastSeen`, 'Last seen', 'number', 'date', { def: 0 });
+        }
+    }
+
+    /**
+     * Removes objects of servers / persons that are no longer configured, and old client objects.
+     */
+    async removeStaleObjects() {
+        const ns = this.namespace;
+        const wantedServers = new Set(this.servers.map(s => `${ns}.servers.${s.key}`));
+        const devs = await this.getObjectViewAsync('system', 'device', {
+            startkey: `${ns}.servers.`,
+            endkey: `${ns}.servers.香`,
+        });
+        for (const row of devs.rows) {
+            if (!wantedServers.has(row.id)) {
+                this.log.info(`Removing objects of server ${row.id}`);
+                await this.delForeignObjectAsync(row.id, { recursive: true });
+            }
+        }
+        for (const s of this.servers) {
+            // client objects are transient: start empty
+            const prefix = `${ns}.servers.${s.key}.clients.`;
+            const ch = await this.getObjectViewAsync('system', 'channel', { startkey: prefix, endkey: `${prefix}香` });
+            for (const row of ch.rows) {
+                await this.delForeignObjectAsync(row.id, { recursive: true });
+            }
+            if (!this.clientObjects) {
+                await this.delObjectAsync(`servers.${s.key}.clients`).catch(() => undefined);
+            }
+        }
+        const wantedPersons = new Set(this.persons.map(p => `${ns}.persons.${toIdPart(p.name)}`));
+        const chs = await this.getObjectViewAsync('system', 'channel', {
+            startkey: `${ns}.persons.`,
+            endkey: `${ns}.persons.香`,
+        });
+        for (const row of chs.rows) {
+            if (!wantedPersons.has(row.id)) {
+                this.log.info(`Removing objects of person ${row.id}`);
+                await this.delForeignObjectAsync(row.id, { recursive: true });
+            }
+        }
+    }
+
+    /**
+     * Restores "online since" after a restart.
+     */
+    async restorePersonState() {
+        for (const p of this.persons) {
+            const b = `persons.${toIdPart(p.name)}`;
+            const on = await this.getStateAsync(`${b}.online`);
+            const since = await this.getStateAsync(`${b}.onlineSince`);
+            if (on && on.val === true && since && typeof since.val === 'number' && since.val > 0) {
+                this.onlineSince.set(toIdPart(p.name), since.val);
+            }
+        }
+    }
+
+    /**
+     * @param {number} ms - delay
+     */
+    schedule(ms) {
+        if (this.unloading) {
+            return;
+        }
+        this.timer = this.setTimeout(() => {
+            this.timer = undefined;
+            this.poll()
+                .catch(e => this.log.error(`Poll failed: ${e instanceof Error ? e.stack : e}`))
+                .finally(() => this.schedule(this.interval * 1000 + Math.floor(Math.random() * 5000)));
+        }, ms);
+    }
+
+    /**
+     * One polling round over all servers.
+     */
+    async poll() {
+        let anyOk = false;
+        for (const s of this.servers) {
+            if (this.unloading) {
+                return;
+            }
+            try {
+                const data = await fetchServer(s.id, this.userAgent, FETCH_TIMEOUT);
+                this.lastGood.set(s.key, data);
+                anyOk = true;
+                if (this.failing.delete(s.key)) {
+                    this.log.info(`TSViewer data for ${s.name} available again`);
+                }
+                await this.writeServer(s, data);
+            } catch (e) {
+                const msg = e instanceof Error ? e.message : String(e);
+                if (!this.failing.has(s.key)) {
+                    this.failing.add(s.key);
+                    this.log.warn(`Cannot read TSViewer data for ${s.name} (ID ${s.id}): ${msg}`);
+                } else {
+                    this.log.debug(`Still no TSViewer data for ${s.name}: ${msg}`);
+                }
+                await this.setStateChangedAsync(`servers.${s.key}.reachable`, false, true);
+            }
+        }
+        if (this.unloading) {
+            return;
+        }
+        await this.writePersons();
+        await this.setStateChangedAsync('info.connection', anyOk, true);
+    }
+
+    /**
+     * Alias for a client, if any.
+     *
+     * @param {import('./lib/types').TsClient} c - client
+     * @returns {string} alias or ''
+     */
+    aliasOf(c) {
+        const p = matchPerson(this.persons, c);
+        return p ? p.name : '';
+    }
+
+    /**
+     * Writes all states of one server.
+     *
+     * @param {import('./lib/types').ServerDef} s - server
+     * @param {import('./lib/types').TsServer} d - data
+     */
+    async writeServer(s, d) {
+        const b = `servers.${s.key}`;
+        await this.setStateChangedAsync(`${b}.reachable`, true, true);
+        await this.setStateChangedAsync(`${b}.serverName`, d.name, true);
+        await this.setStateChangedAsync(`${b}.clientsOnline`, d.clientsOnline, true);
+        await this.setStateChangedAsync(`${b}.maxClients`, d.maxClients, true);
+        await this.setStateChangedAsync(
+            `${b}.connectUrl`,
+            d.ip ? `ts3server://${d.ip}?port=${d.port || 9987}` : '',
+            true,
+        );
+        await this.setStateChangedAsync(
+            `${b}.viewerUrl`,
+            `https://www.tsviewer.com/index.php?page=ts_viewer&ID=${s.id}`,
+            true,
+        );
+        await this.setStateChangedAsync(`${b}.lastUpdate`, d.queryTime || Date.now(), true);
+        const list = d.clients.map(c => ({
+            ...c,
+            alias: this.aliasOf(c),
+            status: clientStatus(c, this.warnMin, this.awayMin).status,
+        }));
+        await this.setStateChangedAsync(`${b}.clientList`, JSON.stringify(list), true);
+        const chips = d.clients.map(c => ({ label: this.aliasOf(c) || c.nick, client: c }));
+        await this.setStateChangedAsync(`${b}.html`, renderChips(chips, this.warnMin, this.awayMin), true);
+
+        if (!this.clientObjects) {
+            return;
+        }
+        const known = this.clientKeys.get(s.key) || new Set();
+        const now = new Set();
+        for (const c of d.clients) {
+            const key = toIdPart(c.uid || c.nick);
+            if (now.has(key)) {
+                continue;
+            }
+            now.add(key);
+            const cb = `${b}.clients.${key}`;
+            if (!known.has(key)) {
+                await this.extendObjectAsync(cb, { type: 'channel', common: { name: c.nick }, native: { uid: c.uid } });
+                await this.ensureState(`${cb}.nick`, 'Nickname', 'string', 'text');
+                await this.ensureState(`${cb}.alias`, 'Alias', 'string', 'text');
+                await this.ensureState(`${cb}.uid`, 'Unique identifier', 'string', 'text');
+                await this.ensureState(`${cb}.channel`, 'Channel', 'string', 'text');
+                await this.ensureState(`${cb}.status`, 'Status', 'string', 'text');
+                await this.ensureState(`${cb}.away`, 'Away', 'boolean', 'indicator');
+                await this.ensureState(`${cb}.awayMessage`, 'Away message', 'string', 'text');
+                await this.ensureState(`${cb}.inputMuted`, 'Microphone muted', 'boolean', 'indicator');
+                await this.ensureState(`${cb}.outputMuted`, 'Speakers muted', 'boolean', 'indicator');
+                await this.ensureState(`${cb}.idleMin`, 'Idle time', 'number', 'value', { unit: 'min' });
+                await this.ensureState(`${cb}.country`, 'Country', 'string', 'text');
+            }
+            await this.setStateChangedAsync(`${cb}.nick`, c.nick, true);
+            await this.setStateChangedAsync(`${cb}.alias`, this.aliasOf(c), true);
+            await this.setStateChangedAsync(`${cb}.uid`, c.uid, true);
+            await this.setStateChangedAsync(`${cb}.channel`, c.channel, true);
+            await this.setStateChangedAsync(`${cb}.status`, clientStatus(c, this.warnMin, this.awayMin).status, true);
+            await this.setStateChangedAsync(`${cb}.away`, c.away, true);
+            await this.setStateChangedAsync(`${cb}.awayMessage`, c.awayMessage, true);
+            await this.setStateChangedAsync(`${cb}.inputMuted`, c.inputMuted, true);
+            await this.setStateChangedAsync(`${cb}.outputMuted`, c.outputMuted, true);
+            await this.setStateChangedAsync(`${cb}.idleMin`, c.idleMin, true);
+            await this.setStateChangedAsync(`${cb}.country`, c.country, true);
+        }
+        for (const key of known) {
+            if (!now.has(key)) {
+                await this.delObjectAsync(`${b}.clients.${key}`, { recursive: true });
+            }
+        }
+        this.clientKeys.set(s.key, now);
+    }
+
+    /**
+     * Writes person states from the last good data of all servers.
+     */
+    async writePersons() {
+        const hits = [];
+        for (const s of this.servers) {
+            const d = this.lastGood.get(s.key);
+            if (!d) {
+                continue;
+            }
+            for (const c of d.clients) {
+                const p = matchPerson(this.persons, c);
+                if (p) {
+                    hits.push({ person: p, server: s, client: c });
+                }
+            }
+        }
+        const nowMs = Date.now();
+        const onlineList = [];
+        const chips = [];
+        for (const p of this.persons) {
+            const pk = toIdPart(p.name);
+            const b = `persons.${pk}`;
+            // best (most active) session wins if a person is online twice
+            const mine = hits
+                .filter(h => h.person === p)
+                .sort(
+                    (x, y) =>
+                        clientStatus(x.client, this.warnMin, this.awayMin).rank -
+                        clientStatus(y.client, this.warnMin, this.awayMin).rank,
+                );
+            const h = mine[0];
+            if (h) {
+                if (!this.onlineSince.has(pk)) {
+                    this.onlineSince.set(pk, nowMs);
+                }
+                const st = clientStatus(h.client, this.warnMin, this.awayMin);
+                await this.setStateChangedAsync(`${b}.online`, true, true);
+                await this.setStateChangedAsync(`${b}.nick`, h.client.nick, true);
+                await this.setStateChangedAsync(`${b}.server`, h.server.name, true);
+                await this.setStateChangedAsync(`${b}.channel`, h.client.channel, true);
+                await this.setStateChangedAsync(`${b}.status`, st.status, true);
+                await this.setStateChangedAsync(`${b}.away`, h.client.away, true);
+                await this.setStateChangedAsync(`${b}.inputMuted`, h.client.inputMuted, true);
+                await this.setStateChangedAsync(`${b}.outputMuted`, h.client.outputMuted, true);
+                await this.setStateChangedAsync(`${b}.idleMin`, h.client.idleMin, true);
+                await this.setStateChangedAsync(`${b}.onlineSince`, this.onlineSince.get(pk) || nowMs, true);
+                await this.setStateAsync(`${b}.lastSeen`, nowMs, true);
+                onlineList.push({
+                    name: p.name,
+                    nick: h.client.nick,
+                    server: h.server.name,
+                    channel: h.client.channel,
+                    status: st.status,
+                    idleMin: h.client.idleMin,
+                });
+                chips.push({ label: p.name, client: h.client });
+            } else {
+                this.onlineSince.delete(pk);
+                await this.setStateChangedAsync(`${b}.online`, false, true);
+                await this.setStateChangedAsync(`${b}.status`, 'offline', true);
+                await this.setStateChangedAsync(`${b}.channel`, '', true);
+                await this.setStateChangedAsync(`${b}.server`, '', true);
+                await this.setStateChangedAsync(`${b}.idleMin`, 0, true);
+            }
+        }
+        await this.setStateChangedAsync('persons.onlineCount', onlineList.length, true);
+        await this.setStateChangedAsync('persons.anyOnline', onlineList.length > 0, true);
+        await this.setStateChangedAsync('persons.onlineList', JSON.stringify(onlineList), true);
+        await this.setStateChangedAsync('persons.html', renderChips(chips, this.warnMin, this.awayMin), true);
+    }
+
+    /**
+     * Admin buttons.
+     *
+     * @param {ioBroker.Message} obj - message
+     */
+    onMessage(obj) {
+        if (!obj || !obj.callback) {
+            return;
+        }
+        if (obj.command === 'listClients') {
+            this.sendTo(obj.from, obj.command, { text: this.clientsHtml() }, obj.callback);
+        }
+    }
+
+    /**
+     * HTML table of all currently known clients with UID, for creating persons.
+     *
+     * @returns {string} html
+     */
+    clientsHtml() {
+        const rows = [];
+        for (const s of this.servers) {
+            const d = this.lastGood.get(s.key);
+            for (const c of d ? d.clients : []) {
+                const alias = this.aliasOf(c);
+                rows.push(
+                    `<tr><td>${esc(s.name)}</td><td>${esc(c.nick)}</td><td><code>${esc(c.uid)}</code></td><td>${esc(alias)}</td></tr>`,
+                );
+            }
+        }
+        if (!rows.length) {
+            return '<p>No clients online right now (or no data yet). Try again later.</p>';
+        }
+        return `<table style="border-collapse:collapse" cellpadding="4"><tr><th align="left">Server</th><th align="left">Nickname</th><th align="left">UID</th><th align="left">Person</th></tr>${rows.join('')}</table>`;
+    }
+
+    /**
+     * @param {() => void} callback - Callback function
+     */
+    onUnload(callback) {
+        this.unloading = true;
+        try {
+            if (this.timer) {
+                this.clearTimeout(this.timer);
+                this.timer = undefined;
+            }
+            callback();
+        } catch {
+            callback();
+        }
+    }
+}
+
+if (require.main !== module) {
+    /**
+     * @param {Partial<utils.AdapterOptions>} [options] - Adapter options
+     */
+    module.exports = options => new TsPresence(options);
+} else {
+    new TsPresence();
+}

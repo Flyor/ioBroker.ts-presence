@@ -1,0 +1,20 @@
+{
+    "60 to 3600": "60 tot 3600",
+    "A person is recognised on all servers by its unique identifier (UID). Several UIDs can be separated by commas. Without UID, the start of the nickname is compared instead.": "Een persoon wordt op alle servers herkend aan zijn unieke identificatie (UID). Verschillende UID's kunnen worden gescheiden door komma's. Zonder UID wordt in plaats daarvan het begin van de bijnaam vergeleken.",
+    "Active": "Actief",
+    "Add each server by its TSViewer ID (the number in the TSViewer link, e.g. ID=123456). The server must be registered at tsviewer.com. TSViewer updates at most once per minute.": "Voeg elke server toe op basis van zijn TSViewer-ID (het nummer in de TSViewer-link, bijvoorbeeld ID=123456). De server moet geregistreerd zijn op tsviewer.com. TSViewer wordt maximaal één keer per minuut bijgewerkt.",
+    "Away from (minutes)": "Weg van (minuten)",
+    "Create an object for every online client": "Creëer een object voor elke online client",
+    "Idle from (minutes)": "Inactief vanaf (minuten)",
+    "Name": "Naam",
+    "Name (alias)": "Naam (alias)",
+    "Nickname starts with": "Bijnaam begint met",
+    "Off: only persons, lists and HTML": "Uit: alleen personen, lijsten en HTML",
+    "Options": "Opties",
+    "Persons": "Personen",
+    "Query interval (seconds)": "Zoekinterval (seconden)",
+    "TSViewer ID": "TSViewer-ID",
+    "TeamSpeak servers": "TeamSpeak-servers",
+    "UIDs": "UID's",
+    "Who is online right now (to copy UIDs). Data appears after the first query.": "Wie is er momenteel online (om UID's te kopiëren). Gegevens verschijnen na de eerste zoekopdracht."
+}

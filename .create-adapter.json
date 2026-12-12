@@ -1,0 +1,47 @@
+{
+    "connectionType":  "cloud",
+    "cli":  true,
+    "features":  [
+                     "adapter"
+                 ],
+    "quotes":  "single",
+    "target":  "directory",
+    "license":  "MIT License",
+    "adminFeatures":  [
+
+                      ],
+    "adminUi":  "json",
+    "language":  "JavaScript",
+    "dataSource":  "poll",
+    "indentation":  "Space (4)",
+    "authorGithub":  "Flyor",
+    "connectionIndicator":  "yes",
+    "gitRemoteProtocol":  "HTTPS",
+    "type":  "messaging",
+    "eslintConfig":  "official",
+    "keywords":  [
+                     "teamspeak",
+                     "tsviewer",
+                     "presence",
+                     "online",
+                     "voice"
+                 ],
+    "adapterName":  "ts-presence",
+    "releaseScript":  "yes",
+    "defaultBranch":  "main",
+    "tools":  [
+                  "ESLint",
+                  "type checking"
+              ],
+    "description":  "Shows who is online on TeamSpeak servers (via TSViewer), with person aliases and channel info",
+    "authorEmail":  "AskMe@Stonehiller.de",
+    "authorName":  "Flyor",
+    "dependabot":  "yes",
+    "gitCommit":  "no",
+    "nodeVersion":  "22",
+    "expert":  "yes",
+    "startMode":  "daemon",
+    "title":  "TS Presence",
+    "devServer":  "no",
+    "creatorVersion":  "3.1.5"
+}

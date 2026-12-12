@@ -1,0 +1,121 @@
+{
+    "common": {
+        "name": "ts-presence",
+        "version": "0.1.0",
+        "news": {
+            "0.1.0": {
+                "en": "First version: TSViewer servers, persons with aliases, HTML and JSON lists",
+                "de": "Erste Version: TSViewer-Server, Personen mit Aliasen, HTML- und JSON-Listen",
+                "ru": "Первая версия: серверы TSViewer, люди с псевдонимами, списки HTML и JSON.",
+                "pt": "Primeira versão: servidores TSViewer, pessoas com aliases, listas HTML e JSON",
+                "nl": "Eerste versie: TSViewer-servers, personen met aliassen, HTML- en JSON-lijsten",
+                "fr": "Première version : serveurs TSViewer, personnes avec alias, listes HTML et JSON",
+                "it": "Prima versione: server TSViewer, persone con alias, elenchi HTML e JSON",
+                "es": "Primera versión: servidores TSViewer, personas con alias, listas HTML y JSON",
+                "pl": "Pierwsza wersja: serwery TSViewer, osoby z aliasami, listy HTML i JSON",
+                "uk": "Перша версія: сервери TSViewer, особи з псевдонімами, списки HTML і JSON",
+                "zh-cn": "第一个版本：TSViewer 服务器、具有别名的人员、HTML 和 JSON 列表"
+            }
+        },
+        "titleLang": {
+            "en": "TS Presence",
+            "de": "TS-Präsenz",
+            "ru": "Присутствие ТС",
+            "pt": "Presença de TS",
+            "nl": "TS aanwezigheid",
+            "fr": "Présence TS",
+            "it": "Presenza TS",
+            "es": "Presencia TS",
+            "pl": "Obecność TS",
+            "uk": "TS Присутність",
+            "zh-cn": "TS存在"
+        },
+        "desc": {
+            "en": "Shows who is online on TeamSpeak servers (via TSViewer), with person aliases and channel info",
+            "de": "Zeigt an, wer auf TeamSpeak-Servern online ist (über TSViewer), mit Personenaliasen und Kanalinformationen",
+            "ru": "Показывает, кто находится в сети на серверах TeamSpeak (через TSViewer), с псевдонимами людей и информацией о канале.",
+            "pt": "Mostra quem está online nos servidores TeamSpeak (via TSViewer), com apelidos de pessoas e informações do canal",
+            "nl": "Laat zien wie online is op TeamSpeak-servers (via TSViewer), met persoonsaliassen en kanaalinformatie",
+            "fr": "Affiche qui est en ligne sur les serveurs TeamSpeak (via TSViewer), avec les alias des personnes et les informations sur le canal",
+            "it": "Mostra chi è online sui server TeamSpeak (tramite TSViewer), con alias persona e informazioni sul canale",
+            "es": "Muestra quién está en línea en los servidores de TeamSpeak (a través de TSViewer), con alias de personas e información del canal.",
+            "pl": "Pokazuje, kto jest online na serwerach TeamSpeak (przez TSViewer), wraz z aliasami osób i informacjami o kanałach",
+            "uk": "Показує, хто перебуває онлайн на серверах TeamSpeak (через TSViewer), із псевдонімами осіб та інформацією про канал",
+            "zh-cn": "显示 TeamSpeak 服务器上的在线人员（通过 TSViewer），以及人员别名和频道信息"
+        },
+        "authors": [
+            "Flyor <AskMe@Stonehiller.de>"
+        ],
+        "keywords": [
+            "teamspeak",
+            "tsviewer",
+            "presence",
+            "online",
+            "voice chat"
+        ],
+        "licenseInformation": {
+            "type": "free",
+            "license": "MIT"
+        },
+        "platform": "Javascript/Node.js",
+        "icon": "ts-presence.png",
+        "enabled": true,
+        "extIcon": "https://raw.githubusercontent.com/Flyor/ioBroker.ts-presence/main/admin/ts-presence.png",
+        "readme": "https://github.com/Flyor/ioBroker.ts-presence/blob/main/README.md",
+        "loglevel": "info",
+        "tier": 3,
+        "mode": "daemon",
+        "type": "messaging",
+        "compact": true,
+        "connectionType": "cloud",
+        "dataSource": "poll",
+        "adminUI": {
+            "config": "json"
+        },
+        "dependencies": [
+            {
+                "js-controller": ">=6.0.11"
+            }
+        ],
+        "globalDependencies": [
+            {
+                "admin": ">=7.6.20"
+            }
+        ],
+        "supportedMessages": {
+            "custom": true
+        }
+    },
+    "native": {
+        "servers": [],
+        "persons": [],
+        "interval": 60,
+        "idleWarnMin": 5,
+        "idleAwayMin": 30,
+        "clientObjects": true
+    },
+    "objects": [],
+    "instanceObjects": [
+        {
+            "_id": "info",
+            "type": "channel",
+            "common": {
+                "name": "Information"
+            },
+            "native": {}
+        },
+        {
+            "_id": "info.connection",
+            "type": "state",
+            "common": {
+                "role": "indicator.connected",
+                "name": "TSViewer reachable",
+                "type": "boolean",
+                "read": true,
+                "write": false,
+                "def": false
+            },
+            "native": {}
+        }
+    ]
+}
