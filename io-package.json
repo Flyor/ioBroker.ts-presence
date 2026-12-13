@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "ts-presence",
-        "version": "0.2.1",
+        "version": "0.3.0",
         "news": {
+            "0.3.0": {
+                "en": "Banner images of servers and persons for VIS: datapoints per size, preview in the settings and a VIS 1 widget \"TS Banner\"",
+                "de": "Bannerbilder von Servern und Personen für VIS: Datenpunkte pro Größe, Vorschau in den Einstellungen und ein VIS 1-Widget „TS Banner“",
+                "ru": "Баннерные изображения серверов и персон для ВИС: датапоинты по размеру, предварительный просмотр в настройках и виджет ВИС 1 \"TS Баннер\"",
+                "pt": "Imagens de banner de servidores e pessoas para VIS: pontos de dados por tamanho, visualização nas configurações e um widget VIS 1 \"TS Banner\"",
+                "nl": "Bannerafbeeldingen van servers en personen voor VIS: datapunten per grootte, preview in de instellingen en een VIS 1 widget \"TS Banner\"",
+                "fr": "Images de bannières de serveurs et de personnes pour VIS : points de données par taille, aperçu dans les paramètres et un widget VIS 1 \"TS Banner\"",
+                "it": "Immagini banner di server e persone per VIS: punti dati per dimensione, anteprima nelle impostazioni e un widget VIS 1 \"TS Banner\"",
+                "es": "Imágenes de banner de servidores y personas para VIS: puntos de datos por tamaño, vista previa en la configuración y un widget de VIS 1 \"TS Banner\"",
+                "pl": "Obrazy banerowe serwerów i osób dla VIS: punkty danych według rozmiaru, podgląd w ustawieniach i widżet VIS 1 „Baner TS”",
+                "uk": "Банерні зображення серверів і осіб для VIS: точки даних за розміром, попередній перегляд у налаштуваннях і віджет VIS 1 \"TS Banner\"",
+                "zh-cn": "用于 VIS 的服务器和人员的横幅图像：每个尺寸的数据点、设置中的预览和 VIS 1 小部件“TS 横幅”"
+            },
             "0.2.1": {
                 "en": "Server search: exact names and IP addresses work, results stay visible in the settings, a unique hit is added to the server table",
                 "de": "Serversuche: genaue Namen und IP-Adressen funktionieren, Ergebnisse bleiben in den Einstellungen sichtbar, ein eindeutiger Treffer wird zur Servertabelle hinzugefügt",
@@ -110,7 +123,10 @@
         ],
         "supportedMessages": {
             "custom": true
-        }
+        },
+        "restartAdapters": [
+            "vis"
+        ]
     },
     "native": {
         "servers": [],

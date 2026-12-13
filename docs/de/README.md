@@ -42,6 +42,12 @@ Kanal. Ist eine Person doppelt verbunden, zählt die aktivste Verbindung (`sessi
 Hinter dem Namen stehen die Idle-Minuten in Klammern, ab 100 Minuten in Stunden.
 
 ## VIS
+- **Banner (VIS 1, am einfachsten):** Der Adapter bringt das Widget **TS Banner** mit (Widget-Set `ts-presence`).
+  Auf die Seite ziehen, im Feld „Banner (Datenpunkt)“ einen der Datenpunkte `…banner.…` wählen – fertig.
+  In den Instanz-Einstellungen unter „Banner für VIS“ sind alle Banner als Bild mit ihrem Datenpunkt zu sehen.
+  Personen-Banner gibt es, sobald die Person einmal online war. Das Bild lädt alle 60 s neu (einstellbar);
+  Klick öffnet die TSViewer-Seite. Nach der Installation lädt VIS 1 das Widget-Set automatisch neu
+  (ggf. Editor einmal neu laden).
 - **TSViewer-eigener Viewer:** Den Einbindungscode, den TSViewer für Webseiten anbietet, in ein HTML-Widget setzen,
   oder `servers.<sID>.viewerUrl` in einem iframe-Widget anzeigen.
 - **Farbige Namensliste:** `persons.html` oder `servers.<sID>.html` an ein HTML-Widget binden (vis, vis-2, jarvis).

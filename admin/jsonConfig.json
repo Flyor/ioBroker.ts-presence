@@ -163,6 +163,38 @@
             "lg": 12,
             "xl": 12
         },
+        "_hBanner": {
+            "type": "header",
+            "text": "Banners for VIS",
+            "size": 2,
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 12,
+            "lg": 12,
+            "xl": 12
+        },
+        "_tBanner": {
+            "type": "staticText",
+            "text": "VIS 1: in the editor drag the widget \"TS Banner\" (widget set \"ts-presence\") onto the page, click the datapoint field and pick one of the datapoints shown under the images below. Done. Person banners appear after the person was online once. Save and reopen this page after adding servers or persons.",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 12,
+            "lg": 12,
+            "xl": 12
+        },
+        "_banners": {
+            "type": "textSendTo",
+            "command": "listBanners",
+            "container": "html",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 12,
+            "lg": 12,
+            "xl": 12
+        },
         "_hOptions": {
             "type": "header",
             "text": "Options",

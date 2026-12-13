@@ -65,10 +65,16 @@ ts-presence.0.
   persons.<name>.online / nick / server / channel / status / away / inputMuted / outputMuted /
                  idleMin / onlineSince / lastSeen
   persons.onlineCount / anyOnline / onlineList (JSON) / html
+  servers.<sID>.banner.wide / large / stripe / shortStripe / vertical / narrowVertical   banner image URLs
+  persons.<name>.banner.large / medium / small   banner image URLs (known after the person was online once)
 ```
 Status values: `active`, `idle`, `microphone off`, `speakers off`, `away`, `offline` (persons only).
 
 ## Visualisation
+- **Banners (VIS 1):** the adapter brings the widget **TS Banner** (widget set `ts-presence`). Drag it onto the page,
+  pick one of the `banner.*` datapoints - done. The instance settings show a preview of every banner with its
+  datapoint. TSViewer renders the images live; the widget reloads them every 60 s. In other visualisations show the
+  `banner.*` URL in an image widget.
 - **TSViewer's own viewer:** TSViewer offers integration code for web pages. Put it into an HTML widget, or show
   `servers.<sID>.viewerUrl` in an iframe widget.
 - **Coloured name list:** bind `persons.html` or `servers.<sID>.html` to an HTML widget (vis, vis-2, jarvis).
@@ -79,6 +85,9 @@ Status values: `active`, `idle`, `microphone off`, `speakers off`, `away`, `offl
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.0 (2026-12-13)
+* (Flyor) Banner images of servers and persons: datapoints per size, preview in the settings, VIS 1 widget "TS Banner"
+
 ### 0.2.1 (2026-12-12)
 * (Flyor) Server search: exact names and IP addresses work (TSViewer redirects them to the server page)
 * (Flyor) Search results stay visible in a field; a unique hit is added to the server table

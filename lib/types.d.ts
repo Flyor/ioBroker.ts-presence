@@ -53,6 +53,15 @@ export interface SearchHit {
     address: string;
 }
 
+export interface Banner {
+    key: string;
+    name: string;
+    w: number;
+    h: number;
+    /** image address, empty if not known yet */
+    url: string;
+}
+
 export interface ServerDef {
     key: string;
     id: number;

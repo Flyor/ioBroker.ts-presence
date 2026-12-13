@@ -2,6 +2,7 @@
 
 const utils = require('@iobroker/adapter-core');
 const { fetchServer, searchServers } = require('./lib/tsviewer');
+const { serverBanners, personBanners } = require('./lib/banners');
 const {
     toIdPart,
     normalizePersons,
@@ -51,6 +52,8 @@ class TsPresence extends utils.Adapter {
         this.failing = new Set();
         /** person key -> online since (ms) */
         this.onlineSince = new Map();
+        /** person key -> unique identifier used for the person banners */
+        this.personUid = new Map();
         this.timer = undefined;
         this.unloading = false;
         this.interval = MIN_INTERVAL;
@@ -183,6 +186,7 @@ class TsPresence extends utils.Adapter {
             await this.ensureState(`${b}.clientList`, 'Online clients (JSON)', 'string', 'json', { def: '[]' });
             await this.ensureState(`${b}.html`, 'Online clients (HTML)', 'string', 'html', { def: '' });
             await this.ensureState(`${b}.channels`, 'Occupied channels (JSON)', 'string', 'json', { def: '[]' });
+            await this.writeBanners(b, serverBanners(s.id), `Banner images of ${s.name} (for VIS)`);
             if (this.clientObjects) {
                 await this.extendObjectAsync(`${b}.clients`, {
                     type: 'channel',
@@ -212,7 +216,42 @@ class TsPresence extends utils.Adapter {
             await this.ensureState(`${b}.idleMin`, 'Idle time', 'number', 'value', { def: 0, unit: 'min' });
             await this.ensureState(`${b}.onlineSince`, 'Online since', 'number', 'date', { def: 0 });
             await this.ensureState(`${b}.lastSeen`, 'Last seen', 'number', 'date', { def: 0 });
+            const uid = p.uids[0] || (await this.storedPersonUid(b));
+            if (uid) {
+                this.personUid.set(toIdPart(p.name), uid);
+            }
+            await this.writeBanners(b, personBanners(uid), `Banner images of ${p.name} (for VIS)`);
         }
+    }
+
+    /**
+     * Creates the banner channel with one URL state per size.
+     *
+     * @param {string} base - relative id of the server or person
+     * @param {import('./lib/types').Banner[]} banners - banners
+     * @param {string} title - channel name
+     */
+    async writeBanners(base, banners, title) {
+        await this.extendObjectAsync(`${base}.banner`, { type: 'channel', common: { name: title }, native: {} });
+        for (const bn of banners) {
+            const id = `${base}.banner.${bn.key}`;
+            await this.ensureState(id, bn.name, 'string', 'url', { def: '' });
+            if (bn.url) {
+                await this.setStateChangedAsync(id, bn.url, true);
+            }
+        }
+    }
+
+    /**
+     * Unique identifier of a person, taken from an earlier banner URL (persons matched by nickname).
+     *
+     * @param {string} base - relative id of the person
+     * @returns {Promise<string>} uid or ''
+     */
+    async storedPersonUid(base) {
+        const st = await this.getStateAsync(`${base}.banner.large`);
+        const m = st && typeof st.val === 'string' ? st.val.match(/_t-i\/([^/]+)\.png$/) : null;
+        return m ? decodeURIComponent(m[1]) : '';
     }
 
     /**
@@ -498,6 +537,12 @@ class TsPresence extends utils.Adapter {
                     );
                 }
                 const st = clientStatus(h.client, this.warnMin, this.awayMin);
+                if (h.client.uid && this.personUid.get(pk) !== h.client.uid && !p.uids.length) {
+                    this.personUid.set(pk, h.client.uid);
+                    for (const bn of personBanners(h.client.uid)) {
+                        await this.setStateChangedAsync(`${b}.banner.${bn.key}`, bn.url, true);
+                    }
+                }
                 await this.setStateChangedAsync(`${b}.online`, true, true);
                 await this.setStateChangedAsync(`${b}.nick`, h.client.nick, true);
                 await this.setStateChangedAsync(`${b}.server`, h.server.name, true);
@@ -553,6 +598,8 @@ class TsPresence extends utils.Adapter {
         }
         if (obj.command === 'listClients') {
             this.sendTo(obj.from, obj.command, { text: this.clientsHtml() }, obj.callback);
+        } else if (obj.command === 'listBanners') {
+            this.sendTo(obj.from, obj.command, { text: this.bannersHtml() }, obj.callback);
         } else if (obj.command === 'searchServers') {
             const msg = obj.message || {};
             const query = String(msg.query || '').trim();
@@ -686,6 +733,43 @@ class TsPresence extends utils.Adapter {
             return '<p>No clients online right now (or no data yet). Try again later.</p>';
         }
         return `<table style="border-collapse:collapse" cellpadding="4"><tr><th align="left">Server</th><th align="left">Nickname</th><th align="left">UID</th><th align="left">Person</th></tr>${rows.join('')}</table>`;
+    }
+
+    /**
+     * Preview of all banner images with the datapoint to pick in VIS.
+     *
+     * @returns {string} html
+     */
+    bannersHtml() {
+        const ns = this.namespace;
+        const parts = [];
+        /**
+         * @param {string} title - heading
+         * @param {string} base - relative id
+         * @param {import('./lib/types').Banner[]} list - banners
+         */
+        const block = (title, base, list) => {
+            parts.push(`<h4 style="margin:12px 0 4px">${esc(title)}</h4>`);
+            for (const bn of list) {
+                const img = bn.url
+                    ? `<img src="${esc(bn.url)}" width="${bn.w}" height="${bn.h}" alt="" style="max-width:100%">`
+                    : '<i>available as soon as the person was online once</i>';
+                parts.push(
+                    `<div style="margin:6px 0">${img}<br><small>${esc(bn.name)} - datapoint <code>${esc(`${ns}.${base}.banner.${bn.key}`)}</code></small></div>`,
+                );
+            }
+        };
+        for (const s of this.servers) {
+            block(s.name, `servers.${s.key}`, serverBanners(s.id));
+        }
+        for (const p of this.persons) {
+            const pk = toIdPart(p.name);
+            block(p.name, `persons.${pk}`, personBanners(this.personUid.get(pk) || ''));
+        }
+        if (!parts.length) {
+            return '<p>Add a server and save first.</p>';
+        }
+        return parts.join('');
     }
 
     /**

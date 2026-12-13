@@ -1,0 +1,132 @@
+<!--
+    ioBroker.vis (VIS 1) widget set "ts-presence"
+    Copyright (c) 2026 Flyor, MIT License
+-->
+<script type="text/javascript">
+    'use strict';
+
+    if (vis.editMode) {
+        $.extend(true, systemDictionary, {
+            'oid': {
+                en: 'Banner (datapoint)',
+                de: 'Banner (Datenpunkt)',
+            },
+            'oid_tooltip': {
+                en: 'ts-presence.0 > servers or persons > ... > banner > pick a size',
+                de: 'ts-presence.0 > servers oder persons > ... > banner > Größe wählen',
+            },
+            'refresh': {
+                en: 'Reload every (s)',
+                de: 'Neu laden alle (s)',
+            },
+            'refresh_tooltip': {
+                en: '0 = only when the page is opened',
+                de: '0 = nur beim Öffnen der Seite',
+            },
+            'link': {
+                en: 'Open TSViewer on click',
+                de: 'Klick öffnet TSViewer',
+            },
+        });
+    }
+
+    vis.binds['ts-presence'] = {
+        version: '0.3.0',
+        timers: {},
+        /**
+         * Shows the banner and reloads it periodically (TSViewer renders it anew on every request).
+         */
+        banner: function (wid, view, data) {
+            var $div = $('#' + wid);
+            if (!$div.length) {
+                setTimeout(function () {
+                    vis.binds['ts-presence'].banner(wid, view, data);
+                }, 100);
+                return;
+            }
+            var self = vis.binds['ts-presence'];
+            var oid = data.oid;
+            var $img = $div.find('img.tsp-banner');
+            var $hint = $div.find('.tsp-hint');
+
+            function show() {
+                var url = oid ? vis.states.attr(oid + '.val') : '';
+                if (!url) {
+                    $img.hide();
+                    $hint
+                        .text(
+                            vis.editMode
+                                ? _('Please select a banner datapoint')
+                                : '',
+                        )
+                        .show();
+                    return;
+                }
+                $hint.hide();
+                $img.attr('src', url + (url.indexOf('?') === -1 ? '?' : '&') + 't=' + Date.now()).show();
+            }
+
+            show();
+            if (oid) {
+                vis.states.bind(oid + '.val', show);
+            }
+            if (self.timers[wid]) {
+                clearInterval(self.timers[wid]);
+            }
+            var sec = parseInt(data.refresh, 10);
+            if (sec > 0) {
+                self.timers[wid] = setInterval(function () {
+                    if (!document.getElementById(wid)) {
+                        clearInterval(self.timers[wid]);
+                        delete self.timers[wid];
+                        return;
+                    }
+                    show();
+                }, Math.max(sec, 30) * 1000);
+            }
+            if (data.link && !vis.editMode) {
+                $div.css('cursor', 'pointer').on('click', function () {
+                    var url = vis.states.attr(oid + '.val') || '';
+                    var m = url.match(/\/(\d+)\.png$/);
+                    window.open(
+                        m && url.indexOf('dynamic_sig') !== -1
+                            ? 'https://www.tsviewer.com/index.php?page=ts_viewer&ID=' + m[1]
+                            : 'https://www.tsviewer.com',
+                        '_blank',
+                    );
+                });
+            }
+        },
+    };
+
+    if (vis.editMode) {
+        $.extend(true, systemDictionary, {
+            'Please select a banner datapoint': {
+                en: 'Please select a banner datapoint',
+                de: 'Bitte Banner-Datenpunkt wählen',
+            },
+        });
+    }
+</script>
+
+<script
+    id="tplTsPresenceBanner"
+    type="text/ejs"
+    class="vis-tpl"
+    data-vis-prev='<img src="widgets/ts-presence/img/prev_banner.svg" width="160" height="40"></img>'
+    data-vis-set="ts-presence"
+    data-vis-name="TS Banner"
+    data-vis-attrs="oid/id;refresh[60]/number;link[true]/checkbox"
+>
+    <div
+        class="vis-widget <%== this.data.attr('class') %>"
+        style="width: 468px; height: 60px; overflow: hidden"
+        id="<%= this.data.attr('wid') %>"
+    >
+        <div class="vis-widget-body" style="width: 100%; height: 100%">
+            <img class="tsp-banner" alt="" style="width: 100%; height: 100%; object-fit: contain; display: none" />
+            <div class="tsp-hint" style="font-size: 12px; opacity: 0.7; padding: 4px"></div>
+        </div>
+        <% vis.binds['ts-presence'].banner(this.data.attr('wid'), this.view, this.data); %>
+    </div>
+</script>
