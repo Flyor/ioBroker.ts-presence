@@ -71,8 +71,8 @@ ts-presence.0.
 Status values: `active`, `idle`, `microphone off`, `speakers off`, `away`, `offline` (persons only).
 
 ## Visualisation
-- **Banners (VIS 1):** the adapter brings the widget **TS Banner** (widget set `ts-presence`). Drag it onto the page,
-  pick one of the `banner.*` datapoints - done. The instance settings show a preview of every banner with its
+- **Banners (VIS 1):** the adapter brings the widget **TeamSpeak Presence Banner** (widget set `ts-presence`). Drag it onto the page,
+  choose the banner in the dropdown (server or person and size) - done. The instance settings show a preview of every banner with its
   datapoint. TSViewer renders the images live; the widget reloads them every 60 s. In other visualisations show the
   `banner.*` URL in an image widget.
 - **TSViewer's own viewer:** TSViewer offers integration code for web pages. Put it into an HTML widget, or show
@@ -85,6 +85,9 @@ Status values: `active`, `idle`, `microphone off`, `speakers off`, `away`, `offl
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.1 (2026-12-13)
+* (Flyor) VIS 1 widget renamed to "TeamSpeak Presence Banner", new preview image, banner selection as dropdown
+
 ### 0.3.0 (2026-12-13)
 * (Flyor) Banner images of servers and persons: datapoints per size, preview in the settings, VIS 1 widget "TS Banner"
 

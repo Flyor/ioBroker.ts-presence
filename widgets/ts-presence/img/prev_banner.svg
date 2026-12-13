@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="160" height="40" viewBox="0 0 160 40"><rect width="160" height="40" rx="4" fill="#1d2733"/><circle cx="20" cy="20" r="11" fill="none" stroke="#7fb3e0" stroke-width="3"/><circle cx="20" cy="20" r="4" fill="#4caf50"/><rect x="40" y="10" width="80" height="6" rx="3" fill="#e6edf3"/><rect x="40" y="22" width="56" height="5" rx="2.5" fill="#8b98a5"/><rect x="128" y="14" width="22" height="12" rx="6" fill="#4caf50"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="60" viewBox="0 0 170 60" font-family="Arial,Helvetica,sans-serif">
+  <rect width="170" height="60" rx="5" fill="#1b2838"/>
+  <rect x="0" y="0" width="170" height="16" rx="5" fill="#2a6fb0"/>
+  <rect x="0" y="10" width="170" height="6" fill="#2a6fb0"/>
+  <text x="7" y="12" font-size="9" font-weight="bold" fill="#fff">TeamSpeak</text>
+  <text x="163" y="12" font-size="8" fill="#d6e8f7" text-anchor="end">12 / 64 online</text>
+  <circle cx="11" cy="27" r="3" fill="#4caf50"/><text x="18" y="30" font-size="8" fill="#e6edf3">Alice</text>
+  <circle cx="11" cy="38" r="3" fill="#ffc107"/><text x="18" y="41" font-size="8" fill="#e6edf3">Bob</text>
+  <circle cx="11" cy="49" r="3" fill="#9e9e9e"/><text x="18" y="52" font-size="8" fill="#9aa7b4">Carol (away)</text>
+  <text x="95" y="30" font-size="7" fill="#9aa7b4">Lobby</text>
+  <text x="95" y="41" font-size="7" fill="#9aa7b4">Gaming</text>
+  <text x="95" y="52" font-size="7" fill="#9aa7b4">AFK</text>
+</svg>

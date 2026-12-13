@@ -8,12 +8,12 @@
     if (vis.editMode) {
         $.extend(true, systemDictionary, {
             'oid': {
-                en: 'Banner (datapoint)',
-                de: 'Banner (Datenpunkt)',
+                en: 'Banner',
+                de: 'Banner',
             },
             'oid_tooltip': {
-                en: 'ts-presence.0 > servers or persons > ... > banner > pick a size',
-                de: 'ts-presence.0 > servers oder persons > ... > banner > Größe wählen',
+                en: 'All banners of the ts-presence instances (server or person and size)',
+                de: 'Alle Banner der ts-presence-Instanzen (Server oder Person und Größe)',
             },
             'refresh': {
                 en: 'Reload every (s)',
@@ -31,8 +31,52 @@
     }
 
     vis.binds['ts-presence'] = {
-        version: '0.3.0',
+        version: '0.3.1',
         timers: {},
+        /**
+         * Inspector: dropdown with all banner datapoints of all ts-presence instances.
+         */
+        editBanner: function (widAttr) {
+            var objs = vis.objects || {};
+            var re = /^ts-presence\.\d+\.(servers|persons)\.[^.]+\.banner\.[^.]+$/;
+            var name = function (id) {
+                var o = objs[id];
+                var n = o && o.common && o.common.name;
+                if (n && typeof n === 'object') {
+                    n = n[systemLang] || n.en || '';
+                }
+                return n || id.split('.').pop();
+            };
+            var items = [];
+            for (var id in objs) {
+                if (Object.prototype.hasOwnProperty.call(objs, id) && re.test(id)) {
+                    var p = id.split('.');
+                    var owner = p.slice(0, 4).join('.');
+                    items.push({
+                        id: id,
+                        label:
+                            (p[2] === 'servers' ? 'Server: ' : _('Person') + ': ') +
+                            name(owner) +
+                            ' \u2013 ' +
+                            name(id) +
+                            (p[1] !== '0' ? ' (' + p[0] + '.' + p[1] + ')' : ''),
+                    });
+                }
+            }
+            if (!items.length) {
+                // objects not loaded or no banners yet: plain text field
+                return { input: '<input type="text" id="inspect_' + widAttr + '" style="width:100%"/>' };
+            }
+            items.sort(function (a, b) {
+                return a.label.localeCompare(b.label);
+            });
+            var html = '<select id="inspect_' + widAttr + '" style="width:100%"><option value="">' + _('Please select') + '</option>';
+            for (var i = 0; i < items.length; i++) {
+                html +=
+                    '<option value="' + items[i].id + '">' + $('<div/>').text(items[i].label).html() + '</option>';
+            }
+            return { input: html + '</select>' };
+        },
         /**
          * Shows the banner and reloads it periodically (TSViewer renders it anew on every request).
          */
@@ -102,9 +146,11 @@
     if (vis.editMode) {
         $.extend(true, systemDictionary, {
             'Please select a banner datapoint': {
-                en: 'Please select a banner datapoint',
-                de: 'Bitte Banner-Datenpunkt wählen',
+                en: 'Please select a banner on the right (Banner)',
+                de: 'Rechts unter „Banner“ ein Banner auswählen',
             },
+            'Please select': { en: '- please select -', de: '- bitte wählen -' },
+            'Person': { en: 'Person', de: 'Person' },
         });
     }
 </script>
@@ -113,10 +159,10 @@
     id="tplTsPresenceBanner"
     type="text/ejs"
     class="vis-tpl"
-    data-vis-prev='<img src="widgets/ts-presence/img/prev_banner.svg" width="160" height="40"></img>'
+    data-vis-prev='<img src="widgets/ts-presence/img/prev_banner.svg" width="170" height="60"></img>'
     data-vis-set="ts-presence"
-    data-vis-name="TS Banner"
-    data-vis-attrs="oid/id;refresh[60]/number;link[true]/checkbox"
+    data-vis-name="TeamSpeak Presence Banner"
+    data-vis-attrs="oid/custom,ts-presence.editBanner;refresh[60]/number;link[true]/checkbox"
 >
     <div
         class="vis-widget <%== this.data.attr('class') %>"

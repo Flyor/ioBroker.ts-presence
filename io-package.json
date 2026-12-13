@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "ts-presence",
-        "version": "0.3.0",
+        "version": "0.3.1",
         "news": {
+            "0.3.1": {
+                "en": "VIS 1 widget renamed to \"TeamSpeak Presence Banner\", new preview image, banner selection as dropdown",
+                "de": "VIS 1-Widget umbenannt in „TeamSpeak Presence Banner“, neues Vorschaubild, Bannerauswahl als Dropdown",
+                "ru": "Виджет VIS 1 переименован в «Баннер присутствия TeamSpeak», новое изображение предварительного просмотра, выбор баннера в раскрывающемся списке.",
+                "pt": "Widget VIS 1 renomeado para \"TeamSpeak Presence Banner\", nova imagem de visualização, seleção de banner como menu suspenso",
+                "nl": "VIS 1-widget hernoemd naar \"TeamSpeak Presence Banner\", nieuwe voorbeeldafbeelding, bannerselectie als vervolgkeuzelijst",
+                "fr": "Widget VIS 1 renommé \"TeamSpeak Presence Banner\", nouvelle image d'aperçu, sélection de bannière sous forme de liste déroulante",
+                "it": "Widget VIS 1 rinominato \"TeamSpeak Presence Banner\", nuova immagine di anteprima, selezione del banner come menu a discesa",
+                "es": "Widget VIS 1 renombrado como \"Banner de presencia de TeamSpeak\", nueva imagen de vista previa, selección de banner como menú desplegable",
+                "pl": "Zmieniono nazwę widżetu VIS 1 na „Baner obecności TeamSpeak”, nowy obraz podglądu, wybór banera w formie listy rozwijanej",
+                "uk": "Віджет VIS 1 перейменовано на «Банер присутності TeamSpeak», нове зображення попереднього перегляду, вибір банера у спадному меню",
+                "zh-cn": "VIS 1 小部件重命名为“TeamSpeak Presence Banner”，新预览图像，横幅选择为下拉菜单"
+            },
             "0.3.0": {
                 "en": "Banner images of servers and persons for VIS: datapoints per size, preview in the settings and a VIS 1 widget \"TS Banner\"",
                 "de": "Bannerbilder von Servern und Personen für VIS: Datenpunkte pro Größe, Vorschau in den Einstellungen und ein VIS 1-Widget „TS Banner“",

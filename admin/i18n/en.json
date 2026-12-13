@@ -30,5 +30,5 @@
     "comma separated, e.g. AFK, Away": "comma separated, e.g. AFK, Away",
     "Search results": "Search results",
     "Banners for VIS": "Banners for VIS",
-    "VIS 1: in the editor drag the widget \"TS Banner\" (widget set \"ts-presence\") onto the page, click the datapoint field and pick one of the datapoints shown under the images below. Done. Person banners appear after the person was online once. Save and reopen this page after adding servers or persons.": "VIS 1: in the editor drag the widget \"TS Banner\" (widget set \"ts-presence\") onto the page, click the datapoint field and pick one of the datapoints shown under the images below. Done. Person banners appear after the person was online once. Save and reopen this page after adding servers or persons."
+    "VIS 1: in the editor drag the widget \"TeamSpeak Presence Banner\" (widget set \"ts-presence\") onto the page and choose the banner in the dropdown \"Banner\" on the right. Done. Person banners appear after the person was online once. Save and reopen this page after adding servers or persons.": "VIS 1: in the editor drag the widget \"TeamSpeak Presence Banner\" (widget set \"ts-presence\") onto the page and choose the banner in the dropdown \"Banner\" on the right. Done. Person banners appear after the person was online once. Save and reopen this page after adding servers or persons."
 }
