@@ -85,6 +85,9 @@ Status values: `active`, `idle`, `microphone off`, `speakers off`, `away`, `offl
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (Flyor) Releases are published to npm automatically by GitHub Actions (trusted publishing)
+
 ### 0.3.1 (2026-12-13)
 * (Flyor) VIS 1 widget renamed to "TeamSpeak Presence Banner", new preview image, banner selection as dropdown
 
