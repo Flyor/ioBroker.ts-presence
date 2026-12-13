@@ -85,7 +85,7 @@ Status values: `active`, `idle`, `microphone off`, `speakers off`, `away`, `offl
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.3.2 (2026-12-13)
 * (Flyor) Releases are published to npm automatically by GitHub Actions (trusted publishing)
 
 ### 0.3.1 (2026-12-13)

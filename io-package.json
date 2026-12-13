@@ -1,182 +1,195 @@
 {
-    "common": {
-        "name": "ts-presence",
-        "version": "0.3.1",
-        "news": {
-            "0.3.1": {
-                "en": "VIS 1 widget renamed to \"TeamSpeak Presence Banner\", new preview image, banner selection as dropdown",
-                "de": "VIS 1-Widget umbenannt in „TeamSpeak Presence Banner“, neues Vorschaubild, Bannerauswahl als Dropdown",
-                "ru": "Виджет VIS 1 переименован в «Баннер присутствия TeamSpeak», новое изображение предварительного просмотра, выбор баннера в раскрывающемся списке.",
-                "pt": "Widget VIS 1 renomeado para \"TeamSpeak Presence Banner\", nova imagem de visualização, seleção de banner como menu suspenso",
-                "nl": "VIS 1-widget hernoemd naar \"TeamSpeak Presence Banner\", nieuwe voorbeeldafbeelding, bannerselectie als vervolgkeuzelijst",
-                "fr": "Widget VIS 1 renommé \"TeamSpeak Presence Banner\", nouvelle image d'aperçu, sélection de bannière sous forme de liste déroulante",
-                "it": "Widget VIS 1 rinominato \"TeamSpeak Presence Banner\", nuova immagine di anteprima, selezione del banner come menu a discesa",
-                "es": "Widget VIS 1 renombrado como \"Banner de presencia de TeamSpeak\", nueva imagen de vista previa, selección de banner como menú desplegable",
-                "pl": "Zmieniono nazwę widżetu VIS 1 na „Baner obecności TeamSpeak”, nowy obraz podglądu, wybór banera w formie listy rozwijanej",
-                "uk": "Віджет VIS 1 перейменовано на «Банер присутності TeamSpeak», нове зображення попереднього перегляду, вибір банера у спадному меню",
-                "zh-cn": "VIS 1 小部件重命名为“TeamSpeak Presence Banner”，新预览图像，横幅选择为下拉菜单"
-            },
-            "0.3.0": {
-                "en": "Banner images of servers and persons for VIS: datapoints per size, preview in the settings and a VIS 1 widget \"TS Banner\"",
-                "de": "Bannerbilder von Servern und Personen für VIS: Datenpunkte pro Größe, Vorschau in den Einstellungen und ein VIS 1-Widget „TS Banner“",
-                "ru": "Баннерные изображения серверов и персон для ВИС: датапоинты по размеру, предварительный просмотр в настройках и виджет ВИС 1 \"TS Баннер\"",
-                "pt": "Imagens de banner de servidores e pessoas para VIS: pontos de dados por tamanho, visualização nas configurações e um widget VIS 1 \"TS Banner\"",
-                "nl": "Bannerafbeeldingen van servers en personen voor VIS: datapunten per grootte, preview in de instellingen en een VIS 1 widget \"TS Banner\"",
-                "fr": "Images de bannières de serveurs et de personnes pour VIS : points de données par taille, aperçu dans les paramètres et un widget VIS 1 \"TS Banner\"",
-                "it": "Immagini banner di server e persone per VIS: punti dati per dimensione, anteprima nelle impostazioni e un widget VIS 1 \"TS Banner\"",
-                "es": "Imágenes de banner de servidores y personas para VIS: puntos de datos por tamaño, vista previa en la configuración y un widget de VIS 1 \"TS Banner\"",
-                "pl": "Obrazy banerowe serwerów i osób dla VIS: punkty danych według rozmiaru, podgląd w ustawieniach i widżet VIS 1 „Baner TS”",
-                "uk": "Банерні зображення серверів і осіб для VIS: точки даних за розміром, попередній перегляд у налаштуваннях і віджет VIS 1 \"TS Banner\"",
-                "zh-cn": "用于 VIS 的服务器和人员的横幅图像：每个尺寸的数据点、设置中的预览和 VIS 1 小部件“TS 横幅”"
-            },
-            "0.2.1": {
-                "en": "Server search: exact names and IP addresses work, results stay visible in the settings, a unique hit is added to the server table",
-                "de": "Serversuche: genaue Namen und IP-Adressen funktionieren, Ergebnisse bleiben in den Einstellungen sichtbar, ein eindeutiger Treffer wird zur Servertabelle hinzugefügt",
-                "ru": "Поиск по серверам: работают точные имена и IP-адреса, результаты остаются видимыми в настройках, в таблицу серверов добавляется уникальное попадание",
-                "pt": "Pesquisa de servidor: nomes exatos e endereços IP funcionam, os resultados permanecem visíveis nas configurações, um hit exclusivo é adicionado à tabela do servidor",
-                "nl": "Server zoeken: exacte namen en IP-adressen werken, resultaten blijven zichtbaar in de instellingen, een unieke hit wordt toegevoegd aan de servertabel",
-                "fr": "Recherche de serveur : les noms et adresses IP exacts fonctionnent, les résultats restent visibles dans les paramètres, un hit unique est ajouté à la table du serveur",
-                "it": "Ricerca del server: i nomi esatti e gli indirizzi IP funzionano, i risultati rimangono visibili nelle impostazioni, un risultato univoco viene aggiunto alla tabella dei server",
-                "es": "Búsqueda de servidores: los nombres exactos y las direcciones IP funcionan, los resultados permanecen visibles en la configuración, se agrega un resultado único a la tabla de servidores",
-                "pl": "Wyszukiwanie serwerów: działają dokładne nazwy i adresy IP, wyniki pozostają widoczne w ustawieniach, do tabeli serwerów dodawane jest unikalne trafienie",
-                "uk": "Пошук по серверу: працюють точні імена та IP-адреси, результати залишаються видимими в налаштуваннях, унікальне звернення додається в таблицю сервера",
-                "zh-cn": "服务器搜索：准确的名称和 IP 地址有效，结果在设置中保持可见，唯一的命中添加到服务器表中"
-            },
-            "0.2.0": {
-                "en": "Server search in the settings, alias writable on online clients, filter and group the HTML lists by channel, more log output",
-                "de": "Serversuche in den Einstellungen, Alias ​​beschreibbar auf Online-Clients, Filtern und Gruppieren der HTML-Listen nach Kanal, mehr Protokollausgabe",
-                "ru": "Поиск сервера в настройках, псевдоним, доступный для записи на онлайн-клиентах, фильтрация и группировка HTML-списков по каналам, дополнительный вывод журнала",
-                "pt": "Pesquisa de servidor nas configurações, alias gravável em clientes online, filtrar e agrupar as listas HTML por canal, mais saída de log",
-                "nl": "Server zoeken in de instellingen, alias schrijfbaar op online clients, filter en groepeer de HTML-lijsten op kanaal, meer loguitvoer",
-                "fr": "Recherche de serveur dans les paramètres, alias accessible en écriture sur les clients en ligne, filtre et groupe les listes HTML par canal, plus de sortie de journal",
-                "it": "Ricerca server nelle impostazioni, alias scrivibile sui client online, filtra e raggruppa le liste HTML per canale, più output di log",
-                "es": "Búsqueda de servidor en la configuración, alias grabables en clientes en línea, filtrar y agrupar las listas HTML por canal, más salida de registro",
-                "pl": "Wyszukiwanie serwerów w ustawieniach, możliwość zapisu aliasów na klientach online, filtrowanie i grupowanie list HTML według kanałów, więcej wyników dziennika",
-                "uk": "Пошук на сервері в налаштуваннях, псевдонім доступний для запису в онлайн-клієнтах, фільтрація та групування списків HTML за каналом, більше виведення журналу",
-                "zh-cn": "设置中的服务器搜索，在线客户端上可写别名，按频道过滤和分组 HTML 列表，更多日志输出"
-            },
-            "0.1.0": {
-                "en": "First version: TSViewer servers, persons with aliases, HTML and JSON lists",
-                "de": "Erste Version: TSViewer-Server, Personen mit Aliasen, HTML- und JSON-Listen",
-                "ru": "Первая версия: серверы TSViewer, люди с псевдонимами, списки HTML и JSON.",
-                "pt": "Primeira versão: servidores TSViewer, pessoas com aliases, listas HTML e JSON",
-                "nl": "Eerste versie: TSViewer-servers, personen met aliassen, HTML- en JSON-lijsten",
-                "fr": "Première version : serveurs TSViewer, personnes avec alias, listes HTML et JSON",
-                "it": "Prima versione: server TSViewer, persone con alias, elenchi HTML e JSON",
-                "es": "Primera versión: servidores TSViewer, personas con alias, listas HTML y JSON",
-                "pl": "Pierwsza wersja: serwery TSViewer, osoby z aliasami, listy HTML i JSON",
-                "uk": "Перша версія: сервери TSViewer, особи з псевдонімами, списки HTML і JSON",
-                "zh-cn": "第一个版本：TSViewer 服务器、具有别名的人员、HTML 和 JSON 列表"
-            }
-        },
-        "titleLang": {
-            "en": "TS Presence",
-            "de": "TS-Präsenz",
-            "ru": "Присутствие ТС",
-            "pt": "Presença de TS",
-            "nl": "TS aanwezigheid",
-            "fr": "Présence TS",
-            "it": "Presenza TS",
-            "es": "Presencia TS",
-            "pl": "Obecność TS",
-            "uk": "TS Присутність",
-            "zh-cn": "TS存在"
-        },
-        "desc": {
-            "en": "Shows who is online on TeamSpeak servers (via TSViewer), with person aliases and channel info",
-            "de": "Zeigt an, wer auf TeamSpeak-Servern online ist (über TSViewer), mit Personenaliasen und Kanalinformationen",
-            "ru": "Показывает, кто находится в сети на серверах TeamSpeak (через TSViewer), с псевдонимами людей и информацией о канале.",
-            "pt": "Mostra quem está online nos servidores TeamSpeak (via TSViewer), com apelidos de pessoas e informações do canal",
-            "nl": "Laat zien wie online is op TeamSpeak-servers (via TSViewer), met persoonsaliassen en kanaalinformatie",
-            "fr": "Affiche qui est en ligne sur les serveurs TeamSpeak (via TSViewer), avec les alias des personnes et les informations sur le canal",
-            "it": "Mostra chi è online sui server TeamSpeak (tramite TSViewer), con alias persona e informazioni sul canale",
-            "es": "Muestra quién está en línea en los servidores de TeamSpeak (a través de TSViewer), con alias de personas e información del canal.",
-            "pl": "Pokazuje, kto jest online na serwerach TeamSpeak (przez TSViewer), wraz z aliasami osób i informacjami o kanałach",
-            "uk": "Показує, хто перебуває онлайн на серверах TeamSpeak (через TSViewer), із псевдонімами осіб та інформацією про канал",
-            "zh-cn": "显示 TeamSpeak 服务器上的在线人员（通过 TSViewer），以及人员别名和频道信息"
-        },
-        "authors": [
-            "Flyor <AskMe@Stonehiller.de>"
-        ],
-        "keywords": [
-            "teamspeak",
-            "tsviewer",
-            "presence",
-            "online",
-            "voice chat"
-        ],
-        "licenseInformation": {
-            "type": "free",
-            "license": "MIT"
-        },
-        "platform": "Javascript/Node.js",
-        "icon": "ts-presence.png",
-        "enabled": true,
-        "extIcon": "https://raw.githubusercontent.com/Flyor/ioBroker.ts-presence/main/admin/ts-presence.png",
-        "readme": "https://github.com/Flyor/ioBroker.ts-presence/blob/main/README.md",
-        "loglevel": "info",
-        "tier": 3,
-        "mode": "daemon",
-        "type": "messaging",
-        "compact": true,
-        "connectionType": "cloud",
-        "dataSource": "poll",
-        "adminUI": {
-            "config": "json"
-        },
-        "dependencies": [
-            {
-                "js-controller": ">=6.0.11"
-            }
-        ],
-        "globalDependencies": [
-            {
-                "admin": ">=7.6.20"
-            }
-        ],
-        "supportedMessages": {
-            "custom": true
-        },
-        "restartAdapters": [
-            "vis"
-        ]
+  "common": {
+    "name": "ts-presence",
+    "version": "0.3.2",
+    "news": {
+      "0.3.2": {
+        "en": "Releases are published to npm automatically by GitHub Actions (trusted publishing)",
+        "de": "Releases werden automatisch von GitHub Actions (Trusted Publishing) auf npm veröffentlicht",
+        "ru": "Релизы автоматически публикуются в npm с помощью GitHub Actions (доверенная публикация)",
+        "pt": "As versões são publicadas automaticamente no npm pelo GitHub Actions",
+        "nl": "Releases worden automatisch naar npm gepubliceerd door GitHub Actions (trusted publishing)",
+        "fr": "Les sorties sont publiées automatiquement sur npm par GitHub Actions (édition sécurisée)",
+        "it": "Le release sono pubblicate automaticamente su npm da GitHub Actions",
+        "es": "GitHub Actions (publicación de confianza) publica los lanzamientos en npm automáticamente",
+        "pl": "Wydania są publikowane do npm automatycznie przez GitHub Actions (zaufane publikowanie)",
+        "uk": "Релізи публікуються в npm автоматично за допомогою GitHub Actions (довірена публікація)",
+        "zh-cn": "版本由 GitHub Actions 自动发布到 npm（可信发布）"
+      },
+      "0.3.1": {
+        "en": "VIS 1 widget renamed to \"TeamSpeak Presence Banner\", new preview image, banner selection as dropdown",
+        "de": "VIS 1-Widget umbenannt in „TeamSpeak Presence Banner“, neues Vorschaubild, Bannerauswahl als Dropdown",
+        "ru": "Виджет VIS 1 переименован в «Баннер присутствия TeamSpeak», новое изображение предварительного просмотра, выбор баннера в раскрывающемся списке.",
+        "pt": "Widget VIS 1 renomeado para \"TeamSpeak Presence Banner\", nova imagem de visualização, seleção de banner como menu suspenso",
+        "nl": "VIS 1-widget hernoemd naar \"TeamSpeak Presence Banner\", nieuwe voorbeeldafbeelding, bannerselectie als vervolgkeuzelijst",
+        "fr": "Widget VIS 1 renommé \"TeamSpeak Presence Banner\", nouvelle image d'aperçu, sélection de bannière sous forme de liste déroulante",
+        "it": "Widget VIS 1 rinominato \"TeamSpeak Presence Banner\", nuova immagine di anteprima, selezione del banner come menu a discesa",
+        "es": "Widget VIS 1 renombrado como \"Banner de presencia de TeamSpeak\", nueva imagen de vista previa, selección de banner como menú desplegable",
+        "pl": "Zmieniono nazwę widżetu VIS 1 na „Baner obecności TeamSpeak”, nowy obraz podglądu, wybór banera w formie listy rozwijanej",
+        "uk": "Віджет VIS 1 перейменовано на «Банер присутності TeamSpeak», нове зображення попереднього перегляду, вибір банера у спадному меню",
+        "zh-cn": "VIS 1 小部件重命名为“TeamSpeak Presence Banner”，新预览图像，横幅选择为下拉菜单"
+      },
+      "0.3.0": {
+        "en": "Banner images of servers and persons for VIS: datapoints per size, preview in the settings and a VIS 1 widget \"TS Banner\"",
+        "de": "Bannerbilder von Servern und Personen für VIS: Datenpunkte pro Größe, Vorschau in den Einstellungen und ein VIS 1-Widget „TS Banner“",
+        "ru": "Баннерные изображения серверов и персон для ВИС: датапоинты по размеру, предварительный просмотр в настройках и виджет ВИС 1 \"TS Баннер\"",
+        "pt": "Imagens de banner de servidores e pessoas para VIS: pontos de dados por tamanho, visualização nas configurações e um widget VIS 1 \"TS Banner\"",
+        "nl": "Bannerafbeeldingen van servers en personen voor VIS: datapunten per grootte, preview in de instellingen en een VIS 1 widget \"TS Banner\"",
+        "fr": "Images de bannières de serveurs et de personnes pour VIS : points de données par taille, aperçu dans les paramètres et un widget VIS 1 \"TS Banner\"",
+        "it": "Immagini banner di server e persone per VIS: punti dati per dimensione, anteprima nelle impostazioni e un widget VIS 1 \"TS Banner\"",
+        "es": "Imágenes de banner de servidores y personas para VIS: puntos de datos por tamaño, vista previa en la configuración y un widget de VIS 1 \"TS Banner\"",
+        "pl": "Obrazy banerowe serwerów i osób dla VIS: punkty danych według rozmiaru, podgląd w ustawieniach i widżet VIS 1 „Baner TS”",
+        "uk": "Банерні зображення серверів і осіб для VIS: точки даних за розміром, попередній перегляд у налаштуваннях і віджет VIS 1 \"TS Banner\"",
+        "zh-cn": "用于 VIS 的服务器和人员的横幅图像：每个尺寸的数据点、设置中的预览和 VIS 1 小部件“TS 横幅”"
+      },
+      "0.2.1": {
+        "en": "Server search: exact names and IP addresses work, results stay visible in the settings, a unique hit is added to the server table",
+        "de": "Serversuche: genaue Namen und IP-Adressen funktionieren, Ergebnisse bleiben in den Einstellungen sichtbar, ein eindeutiger Treffer wird zur Servertabelle hinzugefügt",
+        "ru": "Поиск по серверам: работают точные имена и IP-адреса, результаты остаются видимыми в настройках, в таблицу серверов добавляется уникальное попадание",
+        "pt": "Pesquisa de servidor: nomes exatos e endereços IP funcionam, os resultados permanecem visíveis nas configurações, um hit exclusivo é adicionado à tabela do servidor",
+        "nl": "Server zoeken: exacte namen en IP-adressen werken, resultaten blijven zichtbaar in de instellingen, een unieke hit wordt toegevoegd aan de servertabel",
+        "fr": "Recherche de serveur : les noms et adresses IP exacts fonctionnent, les résultats restent visibles dans les paramètres, un hit unique est ajouté à la table du serveur",
+        "it": "Ricerca del server: i nomi esatti e gli indirizzi IP funzionano, i risultati rimangono visibili nelle impostazioni, un risultato univoco viene aggiunto alla tabella dei server",
+        "es": "Búsqueda de servidores: los nombres exactos y las direcciones IP funcionan, los resultados permanecen visibles en la configuración, se agrega un resultado único a la tabla de servidores",
+        "pl": "Wyszukiwanie serwerów: działają dokładne nazwy i adresy IP, wyniki pozostają widoczne w ustawieniach, do tabeli serwerów dodawane jest unikalne trafienie",
+        "uk": "Пошук по серверу: працюють точні імена та IP-адреси, результати залишаються видимими в налаштуваннях, унікальне звернення додається в таблицю сервера",
+        "zh-cn": "服务器搜索：准确的名称和 IP 地址有效，结果在设置中保持可见，唯一的命中添加到服务器表中"
+      },
+      "0.2.0": {
+        "en": "Server search in the settings, alias writable on online clients, filter and group the HTML lists by channel, more log output",
+        "de": "Serversuche in den Einstellungen, Alias ​​beschreibbar auf Online-Clients, Filtern und Gruppieren der HTML-Listen nach Kanal, mehr Protokollausgabe",
+        "ru": "Поиск сервера в настройках, псевдоним, доступный для записи на онлайн-клиентах, фильтрация и группировка HTML-списков по каналам, дополнительный вывод журнала",
+        "pt": "Pesquisa de servidor nas configurações, alias gravável em clientes online, filtrar e agrupar as listas HTML por canal, mais saída de log",
+        "nl": "Server zoeken in de instellingen, alias schrijfbaar op online clients, filter en groepeer de HTML-lijsten op kanaal, meer loguitvoer",
+        "fr": "Recherche de serveur dans les paramètres, alias accessible en écriture sur les clients en ligne, filtre et groupe les listes HTML par canal, plus de sortie de journal",
+        "it": "Ricerca server nelle impostazioni, alias scrivibile sui client online, filtra e raggruppa le liste HTML per canale, più output di log",
+        "es": "Búsqueda de servidor en la configuración, alias grabables en clientes en línea, filtrar y agrupar las listas HTML por canal, más salida de registro",
+        "pl": "Wyszukiwanie serwerów w ustawieniach, możliwość zapisu aliasów na klientach online, filtrowanie i grupowanie list HTML według kanałów, więcej wyników dziennika",
+        "uk": "Пошук на сервері в налаштуваннях, псевдонім доступний для запису в онлайн-клієнтах, фільтрація та групування списків HTML за каналом, більше виведення журналу",
+        "zh-cn": "设置中的服务器搜索，在线客户端上可写别名，按频道过滤和分组 HTML 列表，更多日志输出"
+      },
+      "0.1.0": {
+        "en": "First version: TSViewer servers, persons with aliases, HTML and JSON lists",
+        "de": "Erste Version: TSViewer-Server, Personen mit Aliasen, HTML- und JSON-Listen",
+        "ru": "Первая версия: серверы TSViewer, люди с псевдонимами, списки HTML и JSON.",
+        "pt": "Primeira versão: servidores TSViewer, pessoas com aliases, listas HTML e JSON",
+        "nl": "Eerste versie: TSViewer-servers, personen met aliassen, HTML- en JSON-lijsten",
+        "fr": "Première version : serveurs TSViewer, personnes avec alias, listes HTML et JSON",
+        "it": "Prima versione: server TSViewer, persone con alias, elenchi HTML e JSON",
+        "es": "Primera versión: servidores TSViewer, personas con alias, listas HTML y JSON",
+        "pl": "Pierwsza wersja: serwery TSViewer, osoby z aliasami, listy HTML i JSON",
+        "uk": "Перша версія: сервери TSViewer, особи з псевдонімами, списки HTML і JSON",
+        "zh-cn": "第一个版本：TSViewer 服务器、具有别名的人员、HTML 和 JSON 列表"
+      }
     },
-    "native": {
-        "servers": [],
-        "persons": [],
-        "interval": 60,
-        "idleWarnMin": 5,
-        "idleAwayMin": 30,
-        "clientObjects": true,
-        "searchQuery": "",
-        "groupByChannel": false,
-        "hideInactive": false,
-        "channelFilter": "",
-        "channelExclude": "",
-        "searchResults": ""
+    "titleLang": {
+      "en": "TS Presence",
+      "de": "TS-Präsenz",
+      "ru": "Присутствие ТС",
+      "pt": "Presença de TS",
+      "nl": "TS aanwezigheid",
+      "fr": "Présence TS",
+      "it": "Presenza TS",
+      "es": "Presencia TS",
+      "pl": "Obecność TS",
+      "uk": "TS Присутність",
+      "zh-cn": "TS存在"
     },
-    "objects": [],
-    "instanceObjects": [
-        {
-            "_id": "info",
-            "type": "channel",
-            "common": {
-                "name": "Information"
-            },
-            "native": {}
-        },
-        {
-            "_id": "info.connection",
-            "type": "state",
-            "common": {
-                "role": "indicator.connected",
-                "name": "TSViewer reachable",
-                "type": "boolean",
-                "read": true,
-                "write": false,
-                "def": false
-            },
-            "native": {}
-        }
+    "desc": {
+      "en": "Shows who is online on TeamSpeak servers (via TSViewer), with person aliases and channel info",
+      "de": "Zeigt an, wer auf TeamSpeak-Servern online ist (über TSViewer), mit Personenaliasen und Kanalinformationen",
+      "ru": "Показывает, кто находится в сети на серверах TeamSpeak (через TSViewer), с псевдонимами людей и информацией о канале.",
+      "pt": "Mostra quem está online nos servidores TeamSpeak (via TSViewer), com apelidos de pessoas e informações do canal",
+      "nl": "Laat zien wie online is op TeamSpeak-servers (via TSViewer), met persoonsaliassen en kanaalinformatie",
+      "fr": "Affiche qui est en ligne sur les serveurs TeamSpeak (via TSViewer), avec les alias des personnes et les informations sur le canal",
+      "it": "Mostra chi è online sui server TeamSpeak (tramite TSViewer), con alias persona e informazioni sul canale",
+      "es": "Muestra quién está en línea en los servidores de TeamSpeak (a través de TSViewer), con alias de personas e información del canal.",
+      "pl": "Pokazuje, kto jest online na serwerach TeamSpeak (przez TSViewer), wraz z aliasami osób i informacjami o kanałach",
+      "uk": "Показує, хто перебуває онлайн на серверах TeamSpeak (через TSViewer), із псевдонімами осіб та інформацією про канал",
+      "zh-cn": "显示 TeamSpeak 服务器上的在线人员（通过 TSViewer），以及人员别名和频道信息"
+    },
+    "authors": [
+      "Flyor <AskMe@Stonehiller.de>"
+    ],
+    "keywords": [
+      "teamspeak",
+      "tsviewer",
+      "presence",
+      "online",
+      "voice chat"
+    ],
+    "licenseInformation": {
+      "type": "free",
+      "license": "MIT"
+    },
+    "platform": "Javascript/Node.js",
+    "icon": "ts-presence.png",
+    "enabled": true,
+    "extIcon": "https://raw.githubusercontent.com/Flyor/ioBroker.ts-presence/main/admin/ts-presence.png",
+    "readme": "https://github.com/Flyor/ioBroker.ts-presence/blob/main/README.md",
+    "loglevel": "info",
+    "tier": 3,
+    "mode": "daemon",
+    "type": "messaging",
+    "compact": true,
+    "connectionType": "cloud",
+    "dataSource": "poll",
+    "adminUI": {
+      "config": "json"
+    },
+    "dependencies": [
+      {
+        "js-controller": ">=6.0.11"
+      }
+    ],
+    "globalDependencies": [
+      {
+        "admin": ">=7.6.20"
+      }
+    ],
+    "supportedMessages": {
+      "custom": true
+    },
+    "restartAdapters": [
+      "vis"
     ]
+  },
+  "native": {
+    "servers": [],
+    "persons": [],
+    "interval": 60,
+    "idleWarnMin": 5,
+    "idleAwayMin": 30,
+    "clientObjects": true,
+    "searchQuery": "",
+    "groupByChannel": false,
+    "hideInactive": false,
+    "channelFilter": "",
+    "channelExclude": "",
+    "searchResults": ""
+  },
+  "objects": [],
+  "instanceObjects": [
+    {
+      "_id": "info",
+      "type": "channel",
+      "common": {
+        "name": "Information"
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.connection",
+      "type": "state",
+      "common": {
+        "role": "indicator.connected",
+        "name": "TSViewer reachable",
+        "type": "boolean",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    }
+  ]
 }
