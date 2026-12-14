@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "ts-presence",
-    "version": "0.3.4",
+    "version": "0.3.5",
     "news": {
+      "0.3.5": {
+        "en": "Fix: the banner datapoints of persons were deleted again at every start",
+        "de": "Fehlerbehebung: Die Banner-Datenpunkte der Personen wurden bei jedem Start wieder gelöscht",
+        "ru": "Исправление: точки данных баннеров людей удалялись при каждом запуске",
+        "pt": "Correção: os pontos de dados dos banners das pessoas eram eliminados em cada arranque",
+        "nl": "Oplossing: de bannerdatapunten van personen werden bij elke start opnieuw verwijderd",
+        "fr": "Correction : les points de données des bannières des personnes étaient supprimés à chaque démarrage",
+        "it": "Correzione: i datapoint dei banner delle persone venivano eliminati a ogni avvio",
+        "es": "Corrección: los puntos de datos de los banners de las personas se eliminaban en cada inicio",
+        "pl": "Poprawka: punkty danych banerów osób były usuwane przy każdym uruchomieniu",
+        "uk": "Виправлення: точки даних банерів людей видалялися під час кожного запуску",
+        "zh-cn": "修复：人员的横幅数据点在每次启动时被删除"
+      },
       "0.3.4": {
         "en": "Persons and clients whose object ids would differ only in case are no longer created twice",
         "de": "Personen und Clients, deren Objekt-IDs sich nur in Groß-/Kleinschreibung unterscheiden würden, werden nicht mehr doppelt angelegt",

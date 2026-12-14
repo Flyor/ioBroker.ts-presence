@@ -290,6 +290,9 @@ class TsPresence extends utils.Adapter {
             const prefix = `${ns}.servers.${s.key}.clients.`;
             const ch = await this.getObjectViewAsync('system', 'channel', { startkey: prefix, endkey: `${prefix}香` });
             for (const row of ch.rows) {
+                if (row.id.split('.').length !== prefix.split('.').length) {
+                    continue; // only the client channels, not nested ones
+                }
                 await this.removeTree(row.id);
             }
             if (!this.clientObjects) {
@@ -302,6 +305,10 @@ class TsPresence extends utils.Adapter {
             endkey: `${ns}.persons.香`,
         });
         for (const row of chs.rows) {
+            // only the person channels themselves (persons.<name>), not their sub-channels (banner)
+            if (row.id.split('.').length !== ns.split('.').length + 2) {
+                continue;
+            }
             if (!wantedPersons.has(row.id)) {
                 this.log.info(`Removing objects of person ${row.id}`);
                 await this.removeTree(row.id);

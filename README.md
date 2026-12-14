@@ -86,6 +86,9 @@ Status values: `active`, `idle`, `microphone off`, `speakers off`, `away`, `offl
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.5 (2026-12-14)
+* (Flyor) Fix: the banner datapoints of persons were deleted again at every start
+
 ### 0.3.4 (2026-12-14)
 * (Flyor) Persons and clients whose object ids would differ only in case are no longer created twice (a warning is logged for persons)
 
