@@ -12,7 +12,7 @@ The data comes from the public viewer of [TSViewer.com](https://www.tsviewer.com
 but the server must be registered at TSViewer. TSViewer refreshes a server at most once per minute, so the adapter
 polls every 60 seconds or slower.
 
-German documentation: [docs/de/README.md](docs/de/README.md)
+German documentation: [doc/de/README.md](doc/de/README.md)
 
 ### Disclaimer
 This adapter is an independent open-source project. It is not affiliated with, endorsed or supported by
@@ -54,6 +54,7 @@ added to that person (or a new person is created) and the instance restarts. An 
 ts-presence.0.
   info.connection                      TSViewer reachable (at least one server)
   servers.<sID>.reachable              data for this server received
+  servers.<sID>.unreachable            no data for this server (inverted, for the type detector)
   servers.<sID>.serverName / clientsOnline / maxClients / lastUpdate
   servers.<sID>.connectUrl             ts3server:// link
   servers.<sID>.viewerUrl              TSViewer page of the server
@@ -85,6 +86,13 @@ Status values: `active`, `idle`, `microphone off`, `speakers off`, `away`, `offl
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.3 (2026-12-14)
+* (Flyor) Additional state `servers.<sID>.unreachable` (role `indicator.maintenance.unreach`)
+* (Flyor) Objects of removed servers, persons or clients are kept if they have custom settings (e.g. history)
+* (Flyor) The person table is stored with `updateConfig`
+* (Flyor) VIS widget texts in all 11 languages
+* (Flyor) German documentation moved to `doc/de`, `common.docs` added
+
 ### 0.3.2 (2026-12-13)
 * (Flyor) Releases are published to npm automatically by GitHub Actions (trusted publishing)
 

@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "ts-presence",
-    "version": "0.3.2",
+    "version": "0.3.3",
     "news": {
+      "0.3.3": {
+        "en": "Review fixes: additional \"unreachable\" state per server, objects with history settings are no longer deleted, widget texts in all languages, documentation moved to doc/",
+        "de": "Korrekturen aus der Prüfung: zusätzlicher Datenpunkt „unreachable“ je Server, Objekte mit History-Einstellungen werden nicht mehr gelöscht, Widget-Texte in allen Sprachen, Dokumentation nach doc/ verschoben",
+        "ru": "Исправления по итогам проверки: дополнительное состояние «unreachable» для каждого сервера, объекты с настройками истории больше не удаляются, тексты виджета на всех языках, документация перенесена в doc/",
+        "pt": "Correções da revisão: estado adicional \"unreachable\" por servidor, objetos com configurações de histórico já não são eliminados, textos do widget em todos os idiomas, documentação movida para doc/",
+        "nl": "Reviewcorrecties: extra status \"unreachable\" per server, objecten met historie-instellingen worden niet meer verwijderd, widgetteksten in alle talen, documentatie verplaatst naar doc/",
+        "fr": "Corrections suite à la revue : état supplémentaire « unreachable » par serveur, les objets avec des paramètres d'historique ne sont plus supprimés, textes du widget dans toutes les langues, documentation déplacée vers doc/",
+        "it": "Correzioni dalla revisione: stato aggiuntivo \"unreachable\" per server, gli oggetti con impostazioni di cronologia non vengono più eliminati, testi del widget in tutte le lingue, documentazione spostata in doc/",
+        "es": "Correcciones de la revisión: estado adicional \"unreachable\" por servidor, los objetos con ajustes de historial ya no se eliminan, textos del widget en todos los idiomas, documentación movida a doc/",
+        "pl": "Poprawki z przeglądu: dodatkowy stan „unreachable” dla każdego serwera, obiekty z ustawieniami historii nie są już usuwane, teksty widżetu we wszystkich językach, dokumentacja przeniesiona do doc/",
+        "uk": "Виправлення за результатами перевірки: додатковий стан «unreachable» для кожного сервера, об’єкти з налаштуваннями історії більше не видаляються, тексти віджета всіма мовами, документацію перенесено до doc/",
+        "zh-cn": "审查修复：每个服务器新增 \"unreachable\" 状态，带有历史记录设置的对象不再被删除，小部件文本支持所有语言，文档移至 doc/"
+      },
       "0.3.2": {
         "en": "Releases are published to npm automatically by GitHub Actions (trusted publishing)",
         "de": "Releases werden automatisch von GitHub Actions (Trusted Publishing) auf npm veröffentlicht",
@@ -28,58 +41,6 @@
         "pl": "Zmieniono nazwę widżetu VIS 1 na „Baner obecności TeamSpeak”, nowy obraz podglądu, wybór banera w formie listy rozwijanej",
         "uk": "Віджет VIS 1 перейменовано на «Банер присутності TeamSpeak», нове зображення попереднього перегляду, вибір банера у спадному меню",
         "zh-cn": "VIS 1 小部件重命名为“TeamSpeak Presence Banner”，新预览图像，横幅选择为下拉菜单"
-      },
-      "0.3.0": {
-        "en": "Banner images of servers and persons for VIS: datapoints per size, preview in the settings and a VIS 1 widget \"TS Banner\"",
-        "de": "Bannerbilder von Servern und Personen für VIS: Datenpunkte pro Größe, Vorschau in den Einstellungen und ein VIS 1-Widget „TS Banner“",
-        "ru": "Баннерные изображения серверов и персон для ВИС: датапоинты по размеру, предварительный просмотр в настройках и виджет ВИС 1 \"TS Баннер\"",
-        "pt": "Imagens de banner de servidores e pessoas para VIS: pontos de dados por tamanho, visualização nas configurações e um widget VIS 1 \"TS Banner\"",
-        "nl": "Bannerafbeeldingen van servers en personen voor VIS: datapunten per grootte, preview in de instellingen en een VIS 1 widget \"TS Banner\"",
-        "fr": "Images de bannières de serveurs et de personnes pour VIS : points de données par taille, aperçu dans les paramètres et un widget VIS 1 \"TS Banner\"",
-        "it": "Immagini banner di server e persone per VIS: punti dati per dimensione, anteprima nelle impostazioni e un widget VIS 1 \"TS Banner\"",
-        "es": "Imágenes de banner de servidores y personas para VIS: puntos de datos por tamaño, vista previa en la configuración y un widget de VIS 1 \"TS Banner\"",
-        "pl": "Obrazy banerowe serwerów i osób dla VIS: punkty danych według rozmiaru, podgląd w ustawieniach i widżet VIS 1 „Baner TS”",
-        "uk": "Банерні зображення серверів і осіб для VIS: точки даних за розміром, попередній перегляд у налаштуваннях і віджет VIS 1 \"TS Banner\"",
-        "zh-cn": "用于 VIS 的服务器和人员的横幅图像：每个尺寸的数据点、设置中的预览和 VIS 1 小部件“TS 横幅”"
-      },
-      "0.2.1": {
-        "en": "Server search: exact names and IP addresses work, results stay visible in the settings, a unique hit is added to the server table",
-        "de": "Serversuche: genaue Namen und IP-Adressen funktionieren, Ergebnisse bleiben in den Einstellungen sichtbar, ein eindeutiger Treffer wird zur Servertabelle hinzugefügt",
-        "ru": "Поиск по серверам: работают точные имена и IP-адреса, результаты остаются видимыми в настройках, в таблицу серверов добавляется уникальное попадание",
-        "pt": "Pesquisa de servidor: nomes exatos e endereços IP funcionam, os resultados permanecem visíveis nas configurações, um hit exclusivo é adicionado à tabela do servidor",
-        "nl": "Server zoeken: exacte namen en IP-adressen werken, resultaten blijven zichtbaar in de instellingen, een unieke hit wordt toegevoegd aan de servertabel",
-        "fr": "Recherche de serveur : les noms et adresses IP exacts fonctionnent, les résultats restent visibles dans les paramètres, un hit unique est ajouté à la table du serveur",
-        "it": "Ricerca del server: i nomi esatti e gli indirizzi IP funzionano, i risultati rimangono visibili nelle impostazioni, un risultato univoco viene aggiunto alla tabella dei server",
-        "es": "Búsqueda de servidores: los nombres exactos y las direcciones IP funcionan, los resultados permanecen visibles en la configuración, se agrega un resultado único a la tabla de servidores",
-        "pl": "Wyszukiwanie serwerów: działają dokładne nazwy i adresy IP, wyniki pozostają widoczne w ustawieniach, do tabeli serwerów dodawane jest unikalne trafienie",
-        "uk": "Пошук по серверу: працюють точні імена та IP-адреси, результати залишаються видимими в налаштуваннях, унікальне звернення додається в таблицю сервера",
-        "zh-cn": "服务器搜索：准确的名称和 IP 地址有效，结果在设置中保持可见，唯一的命中添加到服务器表中"
-      },
-      "0.2.0": {
-        "en": "Server search in the settings, alias writable on online clients, filter and group the HTML lists by channel, more log output",
-        "de": "Serversuche in den Einstellungen, Alias ​​beschreibbar auf Online-Clients, Filtern und Gruppieren der HTML-Listen nach Kanal, mehr Protokollausgabe",
-        "ru": "Поиск сервера в настройках, псевдоним, доступный для записи на онлайн-клиентах, фильтрация и группировка HTML-списков по каналам, дополнительный вывод журнала",
-        "pt": "Pesquisa de servidor nas configurações, alias gravável em clientes online, filtrar e agrupar as listas HTML por canal, mais saída de log",
-        "nl": "Server zoeken in de instellingen, alias schrijfbaar op online clients, filter en groepeer de HTML-lijsten op kanaal, meer loguitvoer",
-        "fr": "Recherche de serveur dans les paramètres, alias accessible en écriture sur les clients en ligne, filtre et groupe les listes HTML par canal, plus de sortie de journal",
-        "it": "Ricerca server nelle impostazioni, alias scrivibile sui client online, filtra e raggruppa le liste HTML per canale, più output di log",
-        "es": "Búsqueda de servidor en la configuración, alias grabables en clientes en línea, filtrar y agrupar las listas HTML por canal, más salida de registro",
-        "pl": "Wyszukiwanie serwerów w ustawieniach, możliwość zapisu aliasów na klientach online, filtrowanie i grupowanie list HTML według kanałów, więcej wyników dziennika",
-        "uk": "Пошук на сервері в налаштуваннях, псевдонім доступний для запису в онлайн-клієнтах, фільтрація та групування списків HTML за каналом, більше виведення журналу",
-        "zh-cn": "设置中的服务器搜索，在线客户端上可写别名，按频道过滤和分组 HTML 列表，更多日志输出"
-      },
-      "0.1.0": {
-        "en": "First version: TSViewer servers, persons with aliases, HTML and JSON lists",
-        "de": "Erste Version: TSViewer-Server, Personen mit Aliasen, HTML- und JSON-Listen",
-        "ru": "Первая версия: серверы TSViewer, люди с псевдонимами, списки HTML и JSON.",
-        "pt": "Primeira versão: servidores TSViewer, pessoas com aliases, listas HTML e JSON",
-        "nl": "Eerste versie: TSViewer-servers, personen met aliassen, HTML- en JSON-lijsten",
-        "fr": "Première version : serveurs TSViewer, personnes avec alias, listes HTML et JSON",
-        "it": "Prima versione: server TSViewer, persone con alias, elenchi HTML e JSON",
-        "es": "Primera versión: servidores TSViewer, personas con alias, listas HTML y JSON",
-        "pl": "Pierwsza wersja: serwery TSViewer, osoby z aliasami, listy HTML i JSON",
-        "uk": "Перша версія: сервери TSViewer, особи з псевдонімами, списки HTML і JSON",
-        "zh-cn": "第一个版本：TSViewer 服务器、具有别名的人员、HTML 和 JSON 列表"
       }
     },
     "titleLang": {
@@ -121,6 +82,10 @@
     "licenseInformation": {
       "type": "free",
       "license": "MIT"
+    },
+    "docs": {
+      "en": "README.md",
+      "de": "doc/de/README.md"
     },
     "platform": "Javascript/Node.js",
     "icon": "ts-presence.png",

@@ -177,6 +177,13 @@ class TsPresence extends utils.Adapter {
             await this.ensureState(`${b}.reachable`, 'Data received from TSViewer', 'boolean', 'indicator.reachable', {
                 def: false,
             });
+            await this.ensureState(
+                `${b}.unreachable`,
+                'No data from TSViewer',
+                'boolean',
+                'indicator.maintenance.unreach',
+                { def: true },
+            );
             await this.ensureState(`${b}.serverName`, 'Server name', 'string', 'text', { def: '' });
             await this.ensureState(`${b}.clientsOnline`, 'Clients online', 'number', 'value', { def: 0 });
             await this.ensureState(`${b}.maxClients`, 'Slots', 'number', 'value', { def: 0 });
@@ -267,7 +274,7 @@ class TsPresence extends utils.Adapter {
         for (const row of devs.rows) {
             if (!wantedServers.has(row.id)) {
                 this.log.info(`Removing objects of server ${row.id}`);
-                await this.delForeignObjectAsync(row.id, { recursive: true });
+                await this.removeTree(row.id);
             }
         }
         for (const s of this.servers) {
@@ -275,10 +282,10 @@ class TsPresence extends utils.Adapter {
             const prefix = `${ns}.servers.${s.key}.clients.`;
             const ch = await this.getObjectViewAsync('system', 'channel', { startkey: prefix, endkey: `${prefix}香` });
             for (const row of ch.rows) {
-                await this.delForeignObjectAsync(row.id, { recursive: true });
+                await this.removeTree(row.id);
             }
             if (!this.clientObjects) {
-                await this.delObjectAsync(`servers.${s.key}.clients`).catch(() => undefined);
+                await this.removeTree(`servers.${s.key}.clients`);
             }
         }
         const wantedPersons = new Set(this.persons.map(p => `${ns}.persons.${toIdPart(p.name)}`));
@@ -289,9 +296,38 @@ class TsPresence extends utils.Adapter {
         for (const row of chs.rows) {
             if (!wantedPersons.has(row.id)) {
                 this.log.info(`Removing objects of person ${row.id}`);
-                await this.delForeignObjectAsync(row.id, { recursive: true });
+                await this.removeTree(row.id);
             }
         }
+    }
+
+    /**
+     * Deletes an object of this instance with all children, unless one of them has custom settings
+     * (history, SQL, ...). Those objects are kept and a warning is logged instead.
+     *
+     * @param {string} id - relative or full id inside this instance
+     * @returns {Promise<boolean>} true if deleted
+     */
+    async removeTree(id) {
+        const ns = `${this.namespace}.`;
+        const rel = id.startsWith(ns) ? id.slice(ns.length) : id;
+        const full = ns + rel;
+        const own = await this.getObjectAsync(rel);
+        if (!own) {
+            return false;
+        }
+        const children = await this.getForeignObjectsAsync(`${full}.*`);
+        const custom = [own, ...Object.values(children || {})].filter(
+            o => o && o.common && o.common.custom && Object.keys(o.common.custom).length,
+        );
+        if (custom.length) {
+            this.log.warn(
+                `Not deleting ${full}: ${custom.length} object(s) have custom settings (e.g. history). Delete it manually if it is no longer needed.`,
+            );
+            return false;
+        }
+        await this.delObjectAsync(rel, { recursive: true });
+        return true;
     }
 
     /**
@@ -356,6 +392,7 @@ class TsPresence extends utils.Adapter {
                     this.log.debug(`Still no TSViewer data for ${s.name}: ${msg}`);
                 }
                 await this.setStateChangedAsync(`servers.${s.key}.reachable`, false, true);
+                await this.setStateChangedAsync(`servers.${s.key}.unreachable`, true, true);
             }
         }
         if (this.unloading) {
@@ -411,6 +448,7 @@ class TsPresence extends utils.Adapter {
     async writeServer(s, d) {
         const b = `servers.${s.key}`;
         await this.setStateChangedAsync(`${b}.reachable`, true, true);
+        await this.setStateChangedAsync(`${b}.unreachable`, false, true);
         await this.setStateChangedAsync(`${b}.serverName`, d.name, true);
         await this.setStateChangedAsync(`${b}.clientsOnline`, d.clientsOnline, true);
         await this.setStateChangedAsync(`${b}.maxClients`, d.maxClients, true);
@@ -489,7 +527,7 @@ class TsPresence extends utils.Adapter {
         }
         for (const key of known) {
             if (!now.has(key)) {
-                await this.delObjectAsync(`${b}.clients.${key}`, { recursive: true });
+                await this.removeTree(`${b}.clients.${key}`);
             }
         }
         this.clientKeys.set(s.key, now);
@@ -680,8 +718,8 @@ class TsPresence extends utils.Adapter {
             this.log.warn(`Cannot assign alias for ${base}: client has no UID`);
             return;
         }
-        const objId = `system.adapter.${this.namespace}`;
-        const inst = await this.getForeignObjectAsync(objId);
+        // read the stored settings (not this.config), so several quick assignments do not overwrite each other
+        const inst = await this.getForeignObjectAsync(`system.adapter.${this.namespace}`);
         if (!inst) {
             return;
         }
@@ -710,7 +748,8 @@ class TsPresence extends utils.Adapter {
         } else {
             this.log.info(`Client ${uid} removed from all persons, restarting with new settings`);
         }
-        await this.extendForeignObjectAsync(objId, { native: { persons } });
+        // stores the new person table in the own instance settings; the instance restarts afterwards
+        await this.updateConfig({ persons });
     }
 
     /**
