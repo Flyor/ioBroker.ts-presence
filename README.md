@@ -86,6 +86,9 @@ Status values: `active`, `idle`, `microphone off`, `speakers off`, `away`, `offl
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.4 (2026-12-14)
+* (Flyor) Persons and clients whose object ids would differ only in case are no longer created twice (a warning is logged for persons)
+
 ### 0.3.3 (2026-12-14)
 * (Flyor) Additional state `servers.<sID>.unreachable` (role `indicator.maintenance.unreach`)
 * (Flyor) Objects of removed servers, persons or clients are kept if they have custom settings (e.g. history)

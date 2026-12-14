@@ -149,6 +149,14 @@ class TsPresence extends utils.Adapter {
             this.servers.push({ key, id, name: String(r.name || '').trim() || `TSViewer ${id}` });
         }
         this.persons = normalizePersons(cfg.persons);
+        /** @type {Array<Record<string, unknown> | null>} */
+        const rawPersons = Array.isArray(cfg.persons) ? cfg.persons : [];
+        const named = rawPersons.filter(r => r && typeof r === 'object' && String(r.name || '').trim()).length;
+        if (named > this.persons.length) {
+            this.log.warn(
+                `${named - this.persons.length} person(s) ignored: the name differs from another person only in case or special characters`,
+            );
+        }
     }
 
     /**
@@ -484,11 +492,13 @@ class TsPresence extends utils.Adapter {
         }
         const known = this.clientKeys.get(s.key) || new Set();
         const now = new Set();
+        const nowLower = new Set(); // ids must be unique case-insensitively
         for (const c of d.clients) {
             const key = toIdPart(c.uid || c.nick);
-            if (now.has(key)) {
+            if (nowLower.has(key.toLowerCase())) {
                 continue;
             }
+            nowLower.add(key.toLowerCase());
             now.add(key);
             const cb = `${b}.clients.${key}`;
             if (!known.has(key)) {

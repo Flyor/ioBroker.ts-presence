@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "ts-presence",
-    "version": "0.3.3",
+    "version": "0.3.4",
     "news": {
+      "0.3.4": {
+        "en": "Persons and clients whose object ids would differ only in case are no longer created twice",
+        "de": "Personen und Clients, deren Objekt-IDs sich nur in Groß-/Kleinschreibung unterscheiden würden, werden nicht mehr doppelt angelegt",
+        "ru": "Люди и клиенты, идентификаторы объектов которых различались бы только регистром, больше не создаются дважды",
+        "pt": "Pessoas e clientes cujos IDs de objeto difeririam apenas em maiúsculas/minúsculas já não são criados duas vezes",
+        "nl": "Personen en clients waarvan de object-ID’s alleen in hoofdletters zouden verschillen, worden niet meer dubbel aangemaakt",
+        "fr": "Les personnes et clients dont les ID d'objet ne différeraient que par la casse ne sont plus créés deux fois",
+        "it": "Persone e client i cui ID oggetto differirebbero solo per maiuscole/minuscole non vengono più creati due volte",
+        "es": "Las personas y clientes cuyos ID de objeto solo se diferenciarían en mayúsculas y minúsculas ya no se crean dos veces",
+        "pl": "Osoby i klienci, których identyfikatory obiektów różniłyby się tylko wielkością liter, nie są już tworzeni podwójnie",
+        "uk": "Люди та клієнти, ідентифікатори об’єктів яких відрізнялися б лише регістром, більше не створюються двічі",
+        "zh-cn": "对象 ID 仅大小写不同的人员和客户端不再被重复创建"
+      },
       "0.3.3": {
         "en": "Review fixes: additional \"unreachable\" state per server, objects with history settings are no longer deleted, widget texts in all languages, documentation moved to doc/",
         "de": "Korrekturen aus der Prüfung: zusätzlicher Datenpunkt „unreachable“ je Server, Objekte mit History-Einstellungen werden nicht mehr gelöscht, Widget-Texte in allen Sprachen, Dokumentation nach doc/ verschoben",

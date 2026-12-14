@@ -1,6 +1,6 @@
 {
   "name": "iobroker.ts-presence",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Shows who is online on TeamSpeak servers (via TSViewer), with person aliases and channel info",
   "author": {
     "name": "Flyor",
