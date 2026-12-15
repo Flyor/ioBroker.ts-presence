@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "ts-presence",
-    "version": "0.3.5",
+    "version": "0.3.6",
     "news": {
+      "0.3.6": {
+        "en": "Outdated data no longer shows persons as online; person names in all scripts; several alias, banner and VIS widget fixes",
+        "de": "Veraltete Daten zeigen Personen nicht mehr als online; Personennamen in allen Schriften; mehrere Korrekturen bei Alias, Bannern und VIS-Widget",
+        "ru": "Устаревшие данные больше не показывают людей онлайн; имена на любых письменностях; исправления псевдонимов, баннеров и виджета VIS",
+        "pt": "Dados desatualizados já não mostram pessoas como online; nomes em todos os alfabetos; várias correções em alias, banners e widget VIS",
+        "nl": "Verouderde gegevens tonen personen niet meer als online; persoonsnamen in alle schriften; diverse correcties voor alias, banners en VIS-widget",
+        "fr": "Les données obsolètes n'affichent plus les personnes en ligne ; noms dans toutes les écritures ; corrections des alias, bannières et du widget VIS",
+        "it": "I dati obsoleti non mostrano più le persone online; nomi in tutti gli alfabeti; varie correzioni per alias, banner e widget VIS",
+        "es": "Los datos obsoletos ya no muestran personas en línea; nombres en todos los alfabetos; varias correcciones de alias, banners y widget VIS",
+        "pl": "Nieaktualne dane nie pokazują już osób jako online; imiona we wszystkich alfabetach; poprawki aliasów, banerów i widżetu VIS",
+        "uk": "Застарілі дані більше не показують людей онлайн; імена будь-якою писемністю; виправлення псевдонімів, банерів і віджета VIS",
+        "zh-cn": "过期数据不再将人员显示为在线；支持所有文字的人员名称；修复别名、横幅和 VIS 小部件的多个问题"
+      },
       "0.3.5": {
         "en": "Fix: the banner datapoints of persons were deleted again at every start",
         "de": "Fehlerbehebung: Die Banner-Datenpunkte der Personen wurden bei jedem Start wieder gelöscht",

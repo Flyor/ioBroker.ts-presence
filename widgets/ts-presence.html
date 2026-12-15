@@ -7,7 +7,7 @@
 
     if (vis.editMode) {
         $.extend(true, systemDictionary, {
-            'oid': {
+            'tsp_oid': {
                 en: 'Banner',
                 de: 'Banner',
                 ru: 'Баннер',
@@ -20,7 +20,7 @@
                 uk: 'Банер',
                 'zh-cn': '横幅',
             },
-            'oid_tooltip': {
+            'tsp_oid_tooltip': {
                 en: 'All banners of the ts-presence instances (server or person and size)',
                 de: 'Alle Banner der ts-presence-Instanzen (Server oder Person und Größe)',
                 ru: 'Все баннеры экземпляров ts-presence (сервер или человек и размер)',
@@ -33,7 +33,7 @@
                 uk: 'Усі банери екземплярів ts-presence (сервер або людина та розмір)',
                 'zh-cn': 'ts-presence 实例的所有横幅（服务器或人员及尺寸）',
             },
-            'refresh': {
+            'tsp_refresh': {
                 en: 'Reload every (s)',
                 de: 'Neu laden alle (s)',
                 ru: 'Обновлять каждые (с)',
@@ -46,7 +46,7 @@
                 uk: 'Оновлювати кожні (с)',
                 'zh-cn': '刷新间隔（秒）',
             },
-            'refresh_tooltip': {
+            'tsp_refresh_tooltip': {
                 en: '0 = only when the page is opened',
                 de: '0 = nur beim Öffnen der Seite',
                 ru: '0 = только при открытии страницы',
@@ -59,7 +59,7 @@
                 uk: '0 = лише під час відкриття сторінки',
                 'zh-cn': '0 = 仅在打开页面时',
             },
-            'link': {
+            'tsp_link': {
                 en: 'Open TSViewer on click',
                 de: 'Klick öffnet TSViewer',
                 ru: 'Открыть TSViewer по клику',
@@ -76,7 +76,7 @@
     }
 
     vis.binds['ts-presence'] = {
-        version: '0.3.5',
+        version: '0.3.6',
         timers: {},
         /**
          * Inspector: dropdown with all banner datapoints of all ts-presence instances.
@@ -100,7 +100,7 @@
                     items.push({
                         id: id,
                         label:
-                            (p[2] === 'servers' ? 'Server: ' : _('Person') + ': ') +
+                            (p[2] === 'servers' ? 'Server: ' : _('tsp_person') + ': ') +
                             name(owner) +
                             ' \u2013 ' +
                             name(id) +
@@ -115,12 +115,36 @@
             items.sort(function (a, b) {
                 return a.label.localeCompare(b.label);
             });
-            var html = '<select id="inspect_' + widAttr + '" style="width:100%"><option value="">' + _('Please select') + '</option>';
+            var html = '<select id="inspect_' + widAttr + '" style="width:100%"><option value="">' + _('tsp_please_select') + '</option>';
             for (var i = 0; i < items.length; i++) {
                 html +=
                     '<option value="' + items[i].id + '">' + $('<div/>').text(items[i].label).html() + '</option>';
             }
             return { input: html + '</select>' };
+        },
+        /**
+         * Settings of a widget. Widgets placed with a version before 0.3.6 use the attribute names
+         * oid / refresh / link; in the editor they are renamed, so the inspector shows them.
+         */
+        settings: function (wid, view, data) {
+            var names = { tsp_oid: 'oid', tsp_refresh: 'refresh', tsp_link: 'link' };
+            var old =
+                data.tsp_oid === undefined &&
+                (data.oid !== undefined || data.refresh !== undefined || data.link !== undefined);
+            var res = {};
+            for (var name in names) {
+                res[name] = old ? data[names[name]] : data[name];
+            }
+            var widget = vis.views && vis.views[view] && vis.views[view].widgets && vis.views[view].widgets[wid];
+            if (old && vis.editMode && widget && widget.data && widget.data.tsp_oid === undefined) {
+                for (var key in names) {
+                    if (widget.data[names[key]] !== undefined) {
+                        widget.data[key] = widget.data[names[key]];
+                        delete widget.data[names[key]];
+                    }
+                }
+            }
+            return res;
         },
         /**
          * Shows the banner and reloads it periodically (TSViewer renders it anew on every request).
@@ -134,7 +158,8 @@
                 return;
             }
             var self = vis.binds['ts-presence'];
-            var oid = data.oid;
+            var settings = self.settings(wid, view, data);
+            var oid = settings.tsp_oid;
             var $img = $div.find('img.tsp-banner');
             var $hint = $div.find('.tsp-hint');
 
@@ -145,7 +170,7 @@
                     $hint
                         .text(
                             vis.editMode
-                                ? _('Please select a banner datapoint')
+                                ? _('tsp_select_banner')
                                 : '',
                         )
                         .show();
@@ -162,7 +187,7 @@
             if (self.timers[wid]) {
                 clearInterval(self.timers[wid]);
             }
-            var sec = parseInt(data.refresh, 10);
+            var sec = parseInt(settings.tsp_refresh, 10);
             if (sec > 0) {
                 self.timers[wid] = setInterval(function () {
                     if (!document.getElementById(wid)) {
@@ -173,7 +198,7 @@
                     show();
                 }, Math.max(sec, 30) * 1000);
             }
-            if (data.link && !vis.editMode) {
+            if (settings.tsp_link && !vis.editMode) {
                 $div.css('cursor', 'pointer').on('click', function () {
                     var url = vis.states.attr(oid + '.val') || '';
                     var m = url.match(/\/(\d+)\.png$/);
@@ -190,7 +215,7 @@
 
     if (vis.editMode) {
         $.extend(true, systemDictionary, {
-            'Please select a banner datapoint': {
+            'tsp_select_banner': {
                 en: 'Please select a banner on the right (Banner)',
                 de: 'Rechts unter „Banner“ ein Banner auswählen',
                 ru: 'Выберите баннер справа (Баннер)',
@@ -203,7 +228,7 @@
                 uk: 'Виберіть банер праворуч (Банер)',
                 'zh-cn': '请在右侧选择横幅（横幅）',
             },
-            'Please select': {
+            'tsp_please_select': {
                 en: '- please select -',
                 de: '- bitte wählen -',
                 ru: '- выберите -',
@@ -216,7 +241,7 @@
                 uk: '- виберіть -',
                 'zh-cn': '- 请选择 -',
             },
-            'Person': {
+            'tsp_person': {
                 en: 'Person',
                 de: 'Person',
                 ru: 'Человек',
@@ -240,7 +265,7 @@
     data-vis-prev='<img src="widgets/ts-presence/img/prev_banner.svg" width="170" height="60"></img>'
     data-vis-set="ts-presence"
     data-vis-name="TeamSpeak Presence Banner"
-    data-vis-attrs="oid/custom,ts-presence.editBanner;refresh[60]/number;link[true]/checkbox"
+    data-vis-attrs="tsp_oid/custom,ts-presence.editBanner;tsp_refresh[60]/number;tsp_link[true]/checkbox"
 >
     <div
         class="vis-widget <%== this.data.attr('class') %>"

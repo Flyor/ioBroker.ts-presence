@@ -1,6 +1,6 @@
 {
   "name": "iobroker.ts-presence",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "description": "Shows who is online on TeamSpeak servers (via TSViewer), with person aliases and channel info",
   "author": {
     "name": "Flyor",
@@ -46,6 +46,7 @@
     "admin{,/!(src)/**}/*.{html,css,png,svg,jpg,js}",
     "widgets/",
     "lib/",
+    "!lib/**/*.test.js",
     "io-package.json",
     "LICENSE",
     "main.js"
@@ -58,7 +59,7 @@
     "lint": "eslint -c eslint.config.mjs .",
     "translate": "translate-adapter",
     "release": "release-script",
-    "test:unit": "mocha --config test/mocharc.custom.json \"lib/**/*.test.js\""
+    "test:unit": "mocha --config test/mocharc.custom.json \"lib/**/*.test.js\" \"test/**/*.test.js\""
   },
   "bugs": {
     "url": "https://github.com/Flyor/ioBroker.ts-presence/issues"

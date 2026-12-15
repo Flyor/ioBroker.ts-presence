@@ -69,7 +69,15 @@ ts-presence.0.
   servers.<sID>.banner.wide / large / stripe / shortStripe / vertical / narrowVertical   banner image URLs
   persons.<name>.banner.large / medium / small   banner image URLs (known after the person was online once)
 ```
-Status values: `active`, `idle`, `microphone off`, `speakers off`, `away`, `offline` (persons only).
+Status values: `active`, `idle`, `microphone off`, `speakers off`, `away`, `offline` (persons, and clients kept because of custom settings).
+
+If TSViewer cannot be reached, the last data stays valid for 5 minutes (or 3 query intervals, whichever is longer).
+After that, persons are set to offline and the client lists are emptied until new data arrives. `lastSeen` keeps the time of
+the last received data.
+
+`<name>` is the person name reduced to `a-z A-Z 0-9 _ -`. Names in other scripts get a short hash (e.g. `x_1a2b3c4d`), names
+used by the adapter itself (`html`, `onlineCount`, `anyOnline`, `onlineList`) a trailing `_`. The original name is the
+name of the channel object.
 
 ## Visualisation
 - **Banners (VIS 1):** the adapter brings the widget **TeamSpeak Presence Banner** (widget set `ts-presence`). Drag it onto the page,
@@ -86,6 +94,17 @@ Status values: `active`, `idle`, `microphone off`, `speakers off`, `away`, `offl
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.6 (2026-12-16)
+* (Flyor) Persons are no longer shown as online when TSViewer is unreachable for more than 5 minutes (or 3 query intervals); `lastSeen` only advances with new data
+* (Flyor) Person names in other scripts (e.g. Cyrillic, Chinese) get their own object ids
+* (Flyor) Person names like `html` or `onlineCount` no longer overwrite the adapter's own states
+* (Flyor) Alias: names are compared like object ids (`Jorg` finds `Jörg`), quick successive writes are stored together
+* (Flyor) VIS widget: own attribute names and texts, so other widgets are not affected; existing widgets keep working
+* (Flyor) Offline persons no longer keep old values (nickname, away, muted, online since)
+* (Flyor) Clients kept because of custom settings (e.g. history) are set to `offline` when they leave
+* (Flyor) The banner of a person is removed together with the UID; `info.connection` is set to false on stop
+* (Flyor) A warning is logged if "Idle from" is greater than "Away from"
+
 ### 0.3.5 (2026-12-14)
 * (Flyor) Fix: the banner datapoints of persons were deleted again at every start
 

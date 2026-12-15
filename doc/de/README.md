@@ -41,6 +41,10 @@ Kanal. Ist eine Person doppelt verbunden, zählt die aktivste Verbindung (`sessi
 
 Hinter dem Namen stehen die Idle-Minuten in Klammern, ab 100 Minuten in Stunden.
 
+## Wenn TSViewer nicht erreichbar ist
+Die letzten Daten gelten noch 5 Minuten (bzw. 3 Abfrageintervalle, falls das länger ist). Danach stehen alle Personen
+auf offline und die Client-Listen sind leer, bis wieder Daten kommen. `lastSeen` bleibt beim letzten Datenempfang stehen.
+
 ## VIS
 - **Banner (VIS 1, am einfachsten):** Der Adapter bringt das Widget **TeamSpeak Presence Banner** mit (Widget-Set `ts-presence`).
   Auf die Seite ziehen, rechts unter „Banner“ in der Liste Server oder Person samt Größe wählen – fertig.
