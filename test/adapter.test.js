@@ -54,7 +54,11 @@ class FakeAdapter {
     }
     async getForeignObjectsAsync(pattern) {
         const prefix = pattern.slice(NS.length + 1, -1);
-        return Object.fromEntries(Object.entries(this.objects).filter(([id]) => id.startsWith(prefix)));
+        return Object.fromEntries(
+            Object.entries(this.objects)
+                .filter(([id]) => id.startsWith(prefix))
+                .map(([id, o]) => [this.full(id), o]),
+        );
     }
     async getObjectViewAsync(_design, type, range) {
         const rows = Object.entries(this.objects)
@@ -244,6 +248,32 @@ describe('adapter', () => {
         await a.poll();
         expect(val(a, 'servers.s1.clients.u1.status')).to.equal('offline');
         expect(val(a, 'servers.s1.clients.u1.idleMin')).to.equal(0);
+    });
+
+    it('removes objects that old versions left below its own states', async () => {
+        const a = await start({});
+        const child = custom => ({ type: 'state', common: { name: 'x', ...(custom ? { custom } : {}) }, native: {} });
+        a.objects['persons.html.online'] = child();
+        a.objects['persons.html.banner'] = { type: 'channel', common: { name: 'b' }, native: {} };
+        a.objects['persons.html.banner.large'] = child();
+        a.objects['persons.onlineCount.online'] = child({ 'history.0': { enabled: true } });
+        const b = await start({}, a);
+        expect(Object.keys(b.objects).filter(id => id.startsWith('persons.html'))).to.deep.equal(['persons.html']);
+        expect(b.objects['persons.onlineCount.online']).to.be.an('object');
+        expect(b.logs.some(l => l.startsWith('warn: Not deleting the old objects'))).to.equal(true);
+    });
+
+    it('resets a removed server whose objects are kept', async () => {
+        const a = await start({});
+        answer = server([client({ uid: 'u1=' }), client({ uid: 'u2=' })]);
+        await a.poll();
+        a.objects['servers.s1.clientsOnline'].common.custom = { 'history.0': { enabled: true } };
+        const b = await start({ servers: [] }, a);
+        expect(val(b, 'servers.s1.clientsOnline')).to.equal(0);
+        expect(val(b, 'servers.s1.clientList')).to.equal('[]');
+        expect(val(b, 'servers.s1.channels')).to.equal('[]');
+        expect(val(b, 'servers.s1.reachable')).to.equal(false);
+        expect(Object.keys(b.objects).filter(id => id.startsWith('servers.s1.clients.'))).to.deep.equal([]);
     });
 
     it('sets info.connection to false on unload and limits "Idle from"', async () => {

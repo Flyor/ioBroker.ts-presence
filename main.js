@@ -324,24 +324,19 @@ class TsPresence extends utils.Adapter {
             if (!wantedServers.has(row.id)) {
                 this.log.info(`Removing objects of server ${row.id}`);
                 if (!(await this.removeTree(row.id))) {
-                    await this.setStateChangedAsync(`${row.id.slice(ns.length + 1)}.reachable`, false, true);
-                    await this.setStateChangedAsync(`${row.id.slice(ns.length + 1)}.unreachable`, true, true);
+                    await this.writeServerRemoved(row.id.slice(ns.length + 1));
                 }
             }
         }
         for (const s of this.servers) {
             // client objects are transient: start empty
-            const prefix = `${ns}.servers.${s.key}.clients.`;
-            const ch = await this.getObjectViewAsync('system', 'channel', { startkey: prefix, endkey: `${prefix}香` });
-            for (const row of ch.rows) {
-                if (row.id.split('.').length !== prefix.split('.').length) {
-                    continue; // only the client channels, not nested ones
-                }
-                await this.removeClient(row.id.slice(ns.length + 1));
-            }
+            await this.removeClients(`servers.${s.key}`);
             if (!this.clientObjects) {
                 await this.removeTree(`servers.${s.key}.clients`);
             }
+        }
+        for (const id of ['html', 'onlineCount', 'anyOnline', 'onlineList']) {
+            await this.removeChildren(`persons.${id}`);
         }
         const wantedPersons = new Set(this.persons.map(p => `${ns}.persons.${personId(p.name)}`));
         const chs = await this.getObjectViewAsync('system', 'channel', {
@@ -429,6 +424,62 @@ class TsPresence extends utils.Adapter {
         await this.setStateChangedAsync(`${cb}.inputMuted`, false, true);
         await this.setStateChangedAsync(`${cb}.outputMuted`, false, true);
         await this.setStateChangedAsync(`${cb}.idleMin`, 0, true);
+    }
+
+    /**
+     * Removes all client objects of a server.
+     *
+     * @param {string} b - relative id of the server
+     */
+    async removeClients(b) {
+        const prefix = `${this.namespace}.${b}.clients.`;
+        const ch = await this.getObjectViewAsync('system', 'channel', { startkey: prefix, endkey: `${prefix}香` });
+        for (const row of ch.rows) {
+            // only the client channels, not nested ones
+            if (row.id.split('.').length === prefix.split('.').length) {
+                await this.removeClient(row.id.slice(this.namespace.length + 1));
+            }
+        }
+    }
+
+    /**
+     * Resets the states of a server that is no longer configured, but whose objects are kept
+     * because of custom settings.
+     *
+     * @param {string} b - relative id of the server
+     */
+    async writeServerRemoved(b) {
+        await this.setStateChangedAsync(`${b}.reachable`, false, true);
+        await this.setStateChangedAsync(`${b}.unreachable`, true, true);
+        await this.setStateChangedAsync(`${b}.clientsOnline`, 0, true);
+        await this.setStateChangedAsync(`${b}.clientList`, '[]', true);
+        await this.setStateChangedAsync(`${b}.channels`, '[]', true);
+        await this.setStateChangedAsync(`${b}.html`, renderList([], this.display), true);
+        await this.removeClients(b);
+    }
+
+    /**
+     * Removes objects below one of the adapter's own states. Versions before 0.3.6 created them
+     * when a person had the same name as the state (e.g. "html").
+     *
+     * @param {string} id - relative id of the state
+     */
+    async removeChildren(id) {
+        const full = `${this.namespace}.${id}`;
+        const children = Object.entries((await this.getForeignObjectsAsync(`${full}.*`)) || {});
+        if (!children.length) {
+            return;
+        }
+        if (children.some(([, o]) => o && o.common && o.common.custom && Object.keys(o.common.custom).length)) {
+            this.log.warn(
+                `Not deleting the old objects below ${full}: they have custom settings (e.g. history). Delete them manually if they are no longer needed.`,
+            );
+            return;
+        }
+        this.log.info(`Removing ${children.length} old object(s) below ${full}`);
+        for (const [childId] of children) {
+            await this.delObjectAsync(childId.slice(this.namespace.length + 1));
+        }
     }
 
     /**

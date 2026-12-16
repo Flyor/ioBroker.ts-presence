@@ -75,7 +75,7 @@ If TSViewer cannot be reached, the last data stays valid for 5 minutes (or 3 que
 After that, persons are set to offline and the client lists are emptied until new data arrives. `lastSeen` keeps the time of
 the last received data.
 
-`<name>` is the person name reduced to `a-z A-Z 0-9 _ -`. Names in other scripts get a short hash (e.g. `x_1a2b3c4d`), names
+`<name>` is the person name reduced to `a-z A-Z 0-9 _ -`. Accents are removed (`Jörg` -> `Jorg`, `Weiß` -> `Weiss`). Names in other scripts get a short hash (e.g. `x_1a2b3c4d`), names
 used by the adapter itself (`html`, `onlineCount`, `anyOnline`, `onlineList`) a trailing `_`. The original name is the
 name of the channel object.
 
@@ -94,6 +94,11 @@ name of the channel object.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.7 (2026-12-16)
+* (Flyor) Letters like `ß`, `Ł` and `Ø` are converted to base letters in object ids instead of being dropped (`Weiß` -> `Weiss`); persons with such names get new objects
+* (Flyor) Objects that versions before 0.3.6 left below `persons.html` etc. are removed
+* (Flyor) Removed servers that are kept because of custom settings no longer show old clients
+
 ### 0.3.6 (2026-12-16)
 * (Flyor) Persons are no longer shown as online when TSViewer is unreachable for more than 5 minutes (or 3 query intervals); `lastSeen` only advances with new data
 * (Flyor) Person names in other scripts (e.g. Cyrillic, Chinese) get their own object ids

@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "ts-presence",
-    "version": "0.3.6",
+    "version": "0.3.7",
     "news": {
+      "0.3.7": {
+        "en": "Letters like ß, Ł and Ø are kept in object ids (persons with such names get new ids); leftovers of old versions are removed",
+        "de": "Buchstaben wie ß, Ł und Ø bleiben in Objekt-IDs erhalten (betroffene Personen bekommen neue IDs); Reste alter Versionen werden entfernt",
+        "ru": "Буквы ß, Ł и Ø сохраняются в идентификаторах объектов (такие люди получают новые ID); остатки старых версий удаляются",
+        "pt": "Letras como ß, Ł e Ø são mantidas nos IDs dos objetos (essas pessoas recebem novos IDs); restos de versões antigas são removidos",
+        "nl": "Letters zoals ß, Ł en Ø blijven behouden in object-ID's (zulke personen krijgen nieuwe ID's); resten van oude versies worden verwijderd",
+        "fr": "Les lettres comme ß, Ł et Ø sont conservées dans les ID d'objets (ces personnes reçoivent de nouveaux ID) ; les restes d'anciennes versions sont supprimés",
+        "it": "Lettere come ß, Ł e Ø sono mantenute negli ID degli oggetti (queste persone ricevono nuovi ID); i resti di vecchie versioni vengono rimossi",
+        "es": "Las letras como ß, Ł y Ø se conservan en los ID de objetos (esas personas reciben nuevos ID); se eliminan restos de versiones antiguas",
+        "pl": "Litery takie jak ß, Ł i Ø są zachowywane w ID obiektów (takie osoby otrzymują nowe ID); pozostałości starych wersji są usuwane",
+        "uk": "Літери ß, Ł та Ø зберігаються в ідентифікаторах об'єктів (такі люди отримують нові ID); залишки старих версій видаляються",
+        "zh-cn": "对象 ID 中保留 ß、Ł、Ø 等字母（此类人员将获得新 ID）；清除旧版本的残留对象"
+      },
       "0.3.6": {
         "en": "Outdated data no longer shows persons as online; person names in all scripts; several alias, banner and VIS widget fixes",
         "de": "Veraltete Daten zeigen Personen nicht mehr als online; Personennamen in allen Schriften; mehrere Korrekturen bei Alias, Bannern und VIS-Widget",
